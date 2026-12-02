@@ -166,8 +166,76 @@ a {
 }
 
 /* ==========================================================================
-   CANVAS, CUSTOM CURSOR & SCROLL PROGRESS
+   AURORA, CYBER GRID, CANVAS, CUSTOM CURSOR & SCROLL PROGRESS
    ========================================================================== */
+@property --border-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.aurora-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aurora-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(95px);
+  opacity: 0.34;
+  animation: auroraDrift 18s ease-in-out infinite alternate;
+}
+
+.orb-1 {
+  width: 520px;
+  height: 520px;
+  top: -140px;
+  left: -120px;
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.55), transparent 70%);
+}
+
+.orb-2 {
+  width: 480px;
+  height: 480px;
+  top: 28%;
+  right: -140px;
+  background: radial-gradient(circle, rgba(129, 140, 248, 0.5), transparent 70%);
+  animation-delay: -6s;
+}
+
+.orb-3 {
+  width: 440px;
+  height: 440px;
+  bottom: -140px;
+  left: 30%;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.38), transparent 70%);
+  animation-delay: -11s;
+}
+
+@keyframes auroraDrift {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(40px, -30px, 0) scale(1.12); }
+  100% { transform: translate3d(-30px, 35px, 0) scale(0.95); }
+}
+
+.cyber-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(34, 211, 238, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(34, 211, 238, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(circle at 50% 35%, black 35%, transparent 82%);
+  -webkit-mask-image: radial-gradient(circle at 50% 35%, black 35%, transparent 82%);
+}
+
+html[data-theme="light"] .aurora-orb { opacity: 0.2; }
+html[data-theme="light"] .cyber-grid { opacity: 0.45; }
+
 #neural-canvas {
   position: fixed;
   inset: 0;
@@ -593,13 +661,51 @@ html[data-theme="light"] .icon-moon { display: block; }
 @keyframes spinSlow { to { transform: rotate(360deg); } }
 @keyframes spinReverse { to { transform: rotate(-360deg); } }
 
+.btn-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-shimmer::after {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 45%;
+  height: 200%;
+  background: linear-gradient(110deg, transparent, rgba(255, 255, 255, 0.35), transparent);
+  transform: skewX(-20deg);
+  animation: shimmerSweep 4s ease-in-out infinite;
+}
+
+@keyframes shimmerSweep {
+  0%, 55% { left: -65%; }
+  100% { left: 135%; }
+}
+
+.holo-border {
+  background:
+    linear-gradient(var(--bg-card), var(--bg-card)) padding-box,
+    conic-gradient(from var(--border-angle), rgba(34, 211, 238, 0.65), rgba(129, 140, 248, 0.55), rgba(16, 185, 129, 0.65), rgba(34, 211, 238, 0.65)) border-box;
+  border: 1.5px solid transparent;
+  animation: spinHoloBorder 6s linear infinite;
+}
+
+@keyframes spinHoloBorder {
+  to { --border-angle: 360deg; }
+}
+
 .portrait-card {
   position: relative;
   width: min(370px, 100%);
   border-radius: 26px;
   padding: 16px;
   overflow: hidden;
-  transition: transform 0.25s ease-out;
+  transition: transform 0.25s ease-out, box-shadow 0.35s ease;
+}
+
+.portrait-card:hover {
+  box-shadow: 0 28px 70px -15px rgba(34, 211, 238, 0.34);
 }
 
 .portrait-frame {
@@ -615,20 +721,59 @@ html[data-theme="light"] .icon-moon { display: block; }
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: 50% 24%;
   display: block;
-  transition: transform 0.6s var(--ease-out-expo);
+  transition: transform 0.7s var(--ease-out-expo), filter 0.5s ease;
 }
 
 .portrait-card:hover .portrait-frame img {
-  transform: scale(1.04);
+  transform: scale(1.06);
+  filter: contrast(1.04) saturate(1.06);
 }
 
 .scanline-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to bottom, transparent 50%, rgba(34, 211, 238, 0.05) 51%);
+  background: linear-gradient(to bottom, transparent 50%, rgba(34, 211, 238, 0.04) 51%);
   background-size: 100% 6px;
   pointer-events: none;
+}
+
+.laser-sweep {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.85), rgba(129, 140, 248, 0.85), transparent);
+  box-shadow: 0 0 16px rgba(34, 211, 238, 0.8);
+  animation: laserScan 4.5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes laserScan {
+  0%, 100% { top: 4%; opacity: 0.2; }
+  50% { top: 94%; opacity: 0.85; }
+}
+
+.hud-corner {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  border-color: var(--cyan);
+  border-style: solid;
+  border-width: 0;
+  pointer-events: none;
+  opacity: 0.75;
+  transition: opacity 0.3s, transform 0.35s var(--ease-spring);
+}
+
+.hud-corner.tl { top: 10px; left: 10px; border-top-width: 2px; border-left-width: 2px; border-top-left-radius: 4px; }
+.hud-corner.tr { top: 10px; right: 10px; border-top-width: 2px; border-right-width: 2px; border-top-right-radius: 4px; }
+.hud-corner.bl { bottom: 10px; left: 10px; border-bottom-width: 2px; border-left-width: 2px; border-bottom-left-radius: 4px; }
+.hud-corner.br { bottom: 10px; right: 10px; border-bottom-width: 2px; border-right-width: 2px; border-bottom-right-radius: 4px; }
+
+.portrait-card:hover .hud-corner {
+  opacity: 1;
 }
 
 .portrait-footer {
@@ -650,26 +795,17 @@ html[data-theme="light"] .icon-moon { display: block; }
   color: var(--cyan);
 }
 
-.photo-upload-btn {
+.portrait-status {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 11px;
-  border-radius: 10px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.72rem;
-  background: rgba(34, 211, 238, 0.14);
-  border: 1px solid rgba(34, 211, 238, 0.35);
-  color: var(--cyan);
-  cursor: pointer;
-  opacity: 0.75;
-  transition: opacity 0.2s, transform 0.2s;
-}
-
-.photo-upload-btn:hover,
-.photo-upload-btn.visible {
-  opacity: 1;
-  transform: translateY(-1px);
+  gap: 7px;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: var(--emerald);
 }
 
 .floating-badge {
@@ -1257,7 +1393,23 @@ html[data-theme="light"] .icon-moon { display: block; }
   justify-content: space-between;
   gap: 18px;
   transform-style: preserve-3d;
-  animation: cardIn 0.45s var(--ease-out-expo) both;
+  animation: cardIn 0.55s var(--ease-out-expo) both;
+}
+
+.project-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan), var(--indigo), transparent);
+  transform: scaleX(0);
+  transition: transform 0.45s var(--ease-out-expo);
+}
+
+.project-card:hover::after {
+  transform: scaleX(1);
 }
 
 @keyframes cardIn {

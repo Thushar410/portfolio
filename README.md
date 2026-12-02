@@ -1,8 +1,8 @@
-# Thushar — AI, Big Data & Cyber Security Portfolio
+# Thushar K H — AI, Big Data & Cyber Security Portfolio
 
 [![Portfolio Live](https://img.shields.io/badge/Live%20Portfolio-GitHub%20Pages-22d3ee?style=for-the-badge)](https://thushar410.github.io/portfolio/)
 
-Interactive, animation-rich developer portfolio built for **Thushar** — 1st Year **BCA (AI, Big Data Analysis & Cyber Security)** student at **Shree Devi College of Information Science, Mangalore**.
+Interactive, animation-rich developer portfolio built for **Thushar K H** (`@Thushar410` on GitHub) — 1st Year **BCA (AI, Big Data Analysis & Cyber Security)** student at **Shree Devi College of Information Science, Mangalore**.
 
 ## Highlights
 - **Pure Software Identity**: Focused exclusively on AI/RAG architectures, Big Data analytics, Cyber Security, interactive web tools, and native Android apps (zero hardware).

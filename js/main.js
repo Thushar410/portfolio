@@ -148,8 +148,14 @@
   const canvas = document.getElementById('neural-canvas');
   const ctx = canvas?.getContext('2d');
   let particles = [];
+  let ripples = [];
   let pointer = { x: -9999, y: -9999 };
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  window.addEventListener('click', (e) => {
+    if (prefersReducedMotion) return;
+    ripples.push({ x: e.clientX, y: e.clientY, r: 4, alpha: 0.65 });
+  });
 
   function resizeCanvas() {
     if (!canvas) return;
@@ -207,6 +213,19 @@
           ctx.stroke();
         }
       }
+    }
+
+    // Expanding cyber click ripples
+    for (let k = ripples.length - 1; k >= 0; k--) {
+      const rp = ripples[k];
+      rp.r += 4.5;
+      rp.alpha *= 0.94;
+      ctx.beginPath();
+      ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+      ctx.strokeStyle = `rgba(34, 211, 238, ${rp.alpha.toFixed(3)})`;
+      ctx.lineWidth = 1.6;
+      ctx.stroke();
+      if (rp.alpha < 0.03) ripples.splice(k, 1);
     }
 
     if (!prefersReducedMotion) {
@@ -290,6 +309,21 @@
     });
   }
   bindTiltCards();
+
+  // Magnetic Button Physics
+  if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
+    document.querySelectorAll('.magnetic').forEach((btn) => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = (e.clientX - rect.left - rect.width / 2) * 0.22;
+        const y = (e.clientY - rect.top - rect.height / 2) * 0.22;
+        btn.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+      });
+    });
+  }
 
   /* ------------------------------------------------------------------------
      4. ROLE SCRAMBLE TEXT ANIMATION
@@ -467,7 +501,7 @@
 
   const TERM_COMMANDS = {
     help: 'Available commands: whoami, education, projects, stack, why-software, contact, clear',
-    whoami: 'Thushar — 1st Year BCA (AI, Big Data Analysis & Cyber Security) at Shree Devi College of Information Science, Mangalore.',
+    whoami: 'Thushar K H — 1st Year BCA (AI, Big Data Analysis & Cyber Security) at Shree Devi College of Information Science, Mangalore.',
     education:
       '• Now: BCA (AI, Big Data, Cyber Security) @ Shree Devi College, Mangalore | • 11-12: MSCHSS Neerchal (84.5% PCMB) | • 1-10: GHS Soormabail (All Subjects A+ in SSLC)',
     projects:
@@ -620,6 +654,21 @@
       .join('');
 
     bindTiltCards();
+
+  // Magnetic Button Physics
+  if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
+    document.querySelectorAll('.magnetic').forEach((btn) => {
+      btn.addEventListener('mousemove', (e) => {
+        const rect = btn.getBoundingClientRect();
+        const x = (e.clientX - rect.left - rect.width / 2) * 0.22;
+        const y = (e.clientY - rect.top - rect.height / 2) * 0.22;
+        btn.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+      });
+      btn.addEventListener('mouseleave', () => {
+        btn.style.transform = '';
+      });
+    });
+  }
     document.querySelectorAll('.proj-inspect-btn').forEach((btn) =>
       btn.addEventListener('click', () => openProjectModal(btn.dataset.project))
     );
