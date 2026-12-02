@@ -13,11 +13,9 @@ Interactive, animation-rich developer portfolio built for **Thushar K H** (`@Thu
   - Interactive bio terminal (`whoami`, `education`, `projects`, `stack`)
   - Keyboard-first Command Palette (`Ctrl + K` / `Cmd + K`)
   - Dark Obsidian & Clean Light theme toggle
-- **All GitHub Projects Hyperlinked + Live GitHub Sync**:
-  - [c-visualizer](https://github.com/Thushar410/c-visualizer) ([Live Demo](https://thushar410.github.io/c-visualizer/))
-  - [college-chatbot](https://github.com/Thushar410/college-chatbot)
-  - [hr-chatbot](https://github.com/Thushar410/hr-chatbot)
-  - [studymate](https://github.com/Thushar410/studymate)
+- **All GitHub Projects Hyperlinked + Live GitHub Sync + Local Non-GitHub Works**:
+  - **GitHub:** [c-visualizer](https://github.com/Thushar410/c-visualizer) ([Live Demo](https://thushar410.github.io/c-visualizer/)), [college-chatbot](https://github.com/Thushar410/college-chatbot), [hr-chatbot](https://github.com/Thushar410/hr-chatbot), [studymate](https://github.com/Thushar410/studymate)
+  - **Local Workstation Builds:** `RDX_Assistant`, `claude-assistant`, `NetPulseApp`, `DinoRunner`, `UltraLudo`, `indian-constitution-digital-notes`
   - Plus automatic GitHub REST API sync for newly pushed repositories & activity.
 
 ## Adding Your Portrait Photo

@@ -8,12 +8,13 @@
   const GITHUB_USERNAME = 'Thushar410';
   const EMAIL_ADDRESS = 'thushar410@gmail.com';
 
-  // Verified GitHub Projects Catalog (auto-enriched by GitHub REST API on load)
+  // Complete Software Catalog (GitHub Repos + Local Non-GitHub Works, auto-enriched via GitHub API)
   const VERIFIED_PROJECTS = [
     {
       name: 'c-visualizer',
       title: 'C-Viz — Interactive C Memory & Pointer Visualizer',
       category: 'web',
+      source: 'github',
       categoryLabel: 'WEB & SYSTEMS VISUALIZER',
       language: 'JavaScript',
       langColor: '#f7df1e',
@@ -33,6 +34,7 @@
       name: 'college-chatbot',
       title: 'College AI Assistant (Dual-Mode RAG)',
       category: 'ai',
+      source: 'github',
       categoryLabel: 'AI & RAG SYSTEM',
       language: 'Python',
       langColor: '#3572A5',
@@ -51,6 +53,7 @@
       name: 'hr-chatbot',
       title: 'HR & Onboarding AI Assistant',
       category: 'ai',
+      source: 'github',
       categoryLabel: 'ENTERPRISE AI & GUARDRAILS',
       language: 'Python',
       langColor: '#3572A5',
@@ -69,6 +72,7 @@
       name: 'studymate',
       title: 'StudyMate — Native Android Student Companion',
       category: 'mobile',
+      source: 'github',
       categoryLabel: 'ANDROID / KOTLIN',
       language: 'Kotlin',
       langColor: '#A97BFF',
@@ -81,6 +85,120 @@
         'Clean MVVM architecture with ViewModels, Repositories, DAOs, and Navigation Compose',
         'Local Room Database entities for Subjects, Notes, QuizQuestions, QuizAttempts & StudySessions',
         'Persistent DataStore dark/light preferences and real-time study progress analytics'
+      ]
+    },
+    {
+      name: 'RDX_Assistant',
+      title: 'RDX — JARVIS-Class Offline Tactical AI Assistant',
+      category: 'ai',
+      source: 'local',
+      categoryLabel: 'OFFLINE AI & VOICE OS',
+      language: 'Python',
+      langColor: '#3572A5',
+      repoUrl: null,
+      liveUrl: null,
+      description:
+        'A private, offline-first personal AI assistant featuring always-on local wake-word detection, holographic 3-ring Arc Reactor HUD, multilingual voice support (English, Malayalam & Kannada), SQLite memory bank, and offline document RAG.',
+      stack: ['Python', 'Speech Recognition', 'SQLite Memory', 'Offline RAG', 'Ollama Bridge', 'Web HUD'],
+      highlights: [
+        'Always-on local wake-word listener ("RDX" / "Hey RDX") with zero paid API dependency',
+        'Multilingual voice & text engine supporting English, Malayalam, and Kannada',
+        'Core modules for knowledge vault, reminders, vision, TTS engine, and system automation'
+      ]
+    },
+    {
+      name: 'claude-assistant',
+      title: 'Claude-Style AI Assistant (FastAPI + Gemini + Artifacts)',
+      category: 'ai',
+      source: 'local',
+      categoryLabel: 'AI STREAMING & ARTIFACTS',
+      language: 'Python / JS',
+      langColor: '#22d3ee',
+      repoUrl: null,
+      liveUrl: null,
+      description:
+        'A locally runnable AI chat workstation built on FastAPI SSE streaming and the Google Gemini SDK. Includes X-API-Key protection, theme switching, and a live Artifacts panel executing interactive HTML/JS/CSS and SVG previews.',
+      stack: ['Python', 'FastAPI', 'SSE Streaming', 'Google GenAI SDK', 'JavaScript', 'Sandboxed Iframe'],
+      highlights: [
+        'Real-time Server-Sent Events (/v1/chat) streaming with stop-generation control',
+        'Automatic Artifact extraction with Live Preview iframe & Code Inspector download',
+        'Multi-conversation localStorage persistence and browser-configurable API settings'
+      ]
+    },
+    {
+      name: 'NetPulseApp',
+      title: 'NetPulse SNR — Signal & Speed Optimizer',
+      category: 'mobile',
+      source: 'local',
+      categoryLabel: 'ANDROID TELEMETRY & NETWORKING',
+      language: 'Kotlin',
+      langColor: '#A97BFF',
+      repoUrl: null,
+      liveUrl: null,
+      description:
+        'A native Android network diagnostics & optimization utility measuring true 4G LTE RSNR, 5G NR SINR, and Wi-Fi SNR in dB with a walking sweet-spot radar, Geiger-counter audio feedback, and Crowd Turbo Shield congestion tools.',
+      stack: ['Kotlin 2.0', 'Jetpack Compose', 'Material 3', 'OkHttp 4.12', 'TelephonyManager', 'StateFlow'],
+      highlights: [
+        'Real-time 1 Hz SNR Walking Radar with haptic & Geiger-counter audio alerts',
+        'Multi-stream throughput & Ping/Jitter speed test with Data Saver Lite mode',
+        'Wi-Fi 2.4/5 GHz band advisor and 1-tap DNS preset diagnostics'
+      ]
+    },
+    {
+      name: 'DinoRunner',
+      title: 'Dino Runner 2D — 60 FPS Android Endless Runner',
+      category: 'mobile',
+      source: 'local',
+      categoryLabel: 'ANDROID 2D GAME',
+      language: 'Kotlin',
+      langColor: '#A97BFF',
+      repoUrl: null,
+      liveUrl: null,
+      description:
+        'A 60 FPS Chrome-Dino-inspired 2D endless runner game engineered in Kotlin for Android, complete with custom runner sprite and jump sound customization pipelines and compiled release/debug APK output.',
+      stack: ['Kotlin', 'Android Studio', '2D Game Loop', 'Custom Drawables & SFX', 'Gradle KTS'],
+      highlights: [
+        'Smooth 60 FPS obstacle spawning, collision physics, and responsive touch jumping',
+        'Supports custom character sprite sheets and custom WAV/MP3 jump sound effects',
+        'Built and packaged into an installable DinoRunner.apk'
+      ]
+    },
+    {
+      name: 'UltraLudo',
+      title: 'UltraLudo — Native Compose Android Board Game',
+      category: 'mobile',
+      source: 'local',
+      categoryLabel: 'ANDROID GAME & AI',
+      language: 'Kotlin',
+      langColor: '#A97BFF',
+      repoUrl: null,
+      liveUrl: null,
+      description:
+        'A native Jetpack Compose Ludo board game built in Kotlin with an autonomous LudoBotAI opponent, smooth token path animations, haptic feedback controller, and Python-generated custom sound effects.',
+      stack: ['Kotlin', 'Jetpack Compose', 'LudoBotAI', 'Custom Canvas Board', 'Python SFX Generator'],
+      highlights: [
+        'Dedicated LudoGameEngine, BoardPath, LudoRules, and TokenAnimator architecture',
+        'Smart AI bot decision logic alongside multi-player selection modal',
+        'Custom synthesized audio assets built via generate_sfx.py'
+      ]
+    },
+    {
+      name: 'indian-constitution-digital-notes',
+      title: 'Indian Constitution Digital Notes & Multilingual Builder',
+      category: 'web',
+      source: 'local',
+      categoryLabel: 'AUTOMATION & DIGITAL NOTES',
+      language: 'Python / HTML',
+      langColor: '#10b981',
+      repoUrl: null,
+      liveUrl: null,
+      description:
+        'A Python-powered digital study publishing toolkit converting structured Markdown Constitutional Law & Polity answers (5-mark, 10-mark, and Kannada editions) into clean, printable HTML study guides.',
+      stack: ['Python', 'markdown-it-py', 'Markdown', 'HTML5', 'CSS3', 'Multilingual Publishing'],
+      highlights: [
+        'Automated Python build scripts for 5-mark, 10-mark, and high-priority exam banks',
+        'Dedicated Kannada language HTML note compiler (build_kannada_html.py)',
+        'Produces clean offline-readable HTML and Markdown study portals'
       ]
     }
   ];
@@ -505,7 +623,7 @@
     education:
       '• Now: BCA (AI, Big Data, Cyber Security) @ Shree Devi College, Mangalore | • 11-12: MSCHSS Neerchal (84.5% PCMB) | • 1-10: GHS Soormabail (All Subjects A+ in SSLC)',
     projects:
-      'GitHub Repos: [1] c-visualizer (JS/SVG)  [2] college-chatbot (Python/FAISS)  [3] hr-chatbot (GPT-4o/Chroma)  [4] studymate (Kotlin/Compose)',
+      'GitHub: c-visualizer, college-chatbot, hr-chatbot, studymate | Local Builds: RDX_Assistant, claude-assistant, NetPulseApp, DinoRunner, UltraLudo, indian-constitution-digital-notes',
     stack:
       'AI/RAG: Python, LangChain, FAISS, Chroma, Groq, OpenAI | Web: JS ES6+, HTML5, CSS3, SVG | Mobile: Kotlin, Jetpack Compose, Room DB | Focus: Cyber Security & Big Data',
     'why-software':
@@ -605,26 +723,45 @@
   function renderProjects(filter = 'all') {
     if (!projectsGrid) return;
     activeFilter = filter;
-    const filtered =
-      filter === 'all' ? allProjects : allProjects.filter((p) => p.category === filter);
+    const filtered = allProjects.filter((p) => {
+      if (filter === 'all') return true;
+      if (filter === 'github' || filter === 'local') return p.source === filter;
+      return p.category === filter;
+    });
 
     projectsGrid.innerHTML = filtered
-      .map(
-        (proj, i) => `
-      <article class="project-card glass spotlight-card tilt-card" data-tilt-max="6" style="animation-delay:${i * 0.07}s">
+      .map((proj, i) => {
+        const titleEl = proj.repoUrl
+          ? `<a href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer" class="project-title-link">
+               <span>${escapeHtml(proj.title)}</span>
+               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+             </a>`
+          : `<button type="button" class="project-title-link proj-inspect-title" data-project="${escapeHtml(proj.name)}" style="background:none;border:none;color:inherit;text-align:left;cursor:pointer;">
+               <span>${escapeHtml(proj.title)}</span>
+               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+             </button>`;
+
+        const primaryAction = proj.repoUrl
+          ? `<a href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer" class="proj-link">
+               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+               <span>GitHub Repo ↗</span>
+             </a>`
+          : `<span class="proj-badge-local font-mono">LOCAL WORKSTATION BUILD</span>`;
+
+        return `
+      <article class="project-card glass spotlight-card tilt-card" data-tilt-max="6" style="animation-delay:${i * 0.055}s">
         <div>
           <div class="project-top">
             <span class="project-lang font-mono">
               <span class="lang-dot" style="background:${proj.langColor}"></span>
               ${escapeHtml(proj.language)}
             </span>
-            <span class="project-category font-mono">${escapeHtml(proj.categoryLabel)}</span>
+            <span class="source-pill ${proj.source === 'github' ? 'github' : 'local'} font-mono">
+              ${proj.source === 'github' ? 'GITHUB REPO' : 'LOCAL BUILD'}
+            </span>
           </div>
 
-          <a href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer" class="project-title-link">
-            <span>${escapeHtml(proj.title)}</span>
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-          </a>
+          ${titleEl}
 
           <p class="project-desc">${escapeHtml(proj.description)}</p>
 
@@ -635,10 +772,7 @@
 
         <div class="project-actions">
           <div class="project-links">
-            <a href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer" class="proj-link">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              <span>GitHub Repo ↗</span>
-            </a>
+            ${primaryAction}
             ${
               proj.liveUrl
                 ? `<a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" class="proj-link live">Live Demo ↗</a>`
@@ -649,13 +783,17 @@
             Inspect ↗
           </button>
         </div>
-      </article>`
-      )
+      </article>`;
+      })
       .join('');
 
     bindTiltCards();
+    document.querySelectorAll('.proj-inspect-btn, .proj-inspect-title').forEach((btn) =>
+      btn.addEventListener('click', () => openProjectModal(btn.dataset.project))
+    );
+  }
 
-  // Magnetic Button Physics
+  // Bind Magnetic Button Physics once on initial page controls
   if (!prefersReducedMotion && window.matchMedia('(pointer: fine)').matches) {
     document.querySelectorAll('.magnetic').forEach((btn) => {
       btn.addEventListener('mousemove', (e) => {
@@ -668,10 +806,6 @@
         btn.style.transform = '';
       });
     });
-  }
-    document.querySelectorAll('.proj-inspect-btn').forEach((btn) =>
-      btn.addEventListener('click', () => openProjectModal(btn.dataset.project))
-    );
   }
 
   document.querySelectorAll('.filter-btn').forEach((btn) => {
@@ -704,7 +838,11 @@
         ${proj.stack.map((s) => `<span class="tech-pill">${escapeHtml(s)}</span>`).join('')}
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:12px;">
-        <a href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open GitHub Repository ↗</a>
+        ${
+          proj.repoUrl
+            ? `<a href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open GitHub Repository ↗</a>`
+            : `<span class="proj-badge-local font-mono">Local Workstation Build (Ready for GitHub Upload)</span>`
+        }
         ${
           proj.liveUrl
             ? `<a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Launch Live Web App ↗</a>`
@@ -734,16 +872,23 @@
 
       if (reposRes.ok) {
         const repos = await reposRes.json();
-        const existingNames = new Set(allProjects.map((p) => p.name.toLowerCase()));
+        const existingMap = new Map(allProjects.map((p) => [p.name.toLowerCase(), p]));
 
-        // Auto-include any newly pushed public repos on GitHub (excluding portfolio itself)
+        // Enrich local works if uploaded to GitHub later, or append new public repos
         repos.forEach((r) => {
           const lname = r.name.toLowerCase();
-          if (lname !== 'portfolio' && !existingNames.has(lname)) {
+          if (lname === 'portfolio') return;
+          const match = existingMap.get(lname);
+          if (match) {
+            match.source = 'github';
+            match.repoUrl = r.html_url;
+            if (r.homepage) match.liveUrl = r.homepage;
+          } else {
             allProjects.push({
               name: r.name,
               title: r.name,
               category: r.language === 'Kotlin' ? 'mobile' : r.language === 'Python' ? 'ai' : 'web',
+              source: 'github',
               categoryLabel: 'LIVE GITHUB REPO',
               language: r.language || 'Software',
               langColor: '#22d3ee',
@@ -794,13 +939,15 @@
 
   function renderFallbackActivity(feedEl) {
     if (!feedEl) return;
-    feedEl.innerHTML = VERIFIED_PROJECTS.map(
-      (p) => `
+    feedEl.innerHTML = VERIFIED_PROJECTS.filter((p) => p.repoUrl)
+      .map(
+        (p) => `
       <a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="activity-item">
         <div><strong>Repository</strong> → <span class="activity-repo">${GITHUB_USERNAME}/${escapeHtml(p.name)}</span></div>
         <div class="activity-time">${escapeHtml(p.language)} · Click to inspect on GitHub ↗</div>
       </a>`
-    ).join('');
+      )
+      .join('');
   }
 
   syncGitHubLive();
@@ -822,6 +969,10 @@
     { label: 'Open GitHub: college-chatbot', meta: 'REPO ↗', run: () => window.open('https://github.com/Thushar410/college-chatbot', '_blank') },
     { label: 'Open GitHub: hr-chatbot', meta: 'REPO ↗', run: () => window.open('https://github.com/Thushar410/hr-chatbot', '_blank') },
     { label: 'Open GitHub: studymate', meta: 'REPO ↗', run: () => window.open('https://github.com/Thushar410/studymate', '_blank') },
+    { label: 'Inspect: RDX_Assistant (Offline AI)', meta: 'LOCAL', run: () => { location.hash = '#projects'; openProjectModal('RDX_Assistant'); } },
+    { label: 'Inspect: claude-assistant (FastAPI + Gemini)', meta: 'LOCAL', run: () => { location.hash = '#projects'; openProjectModal('claude-assistant'); } },
+    { label: 'Inspect: NetPulseApp (SNR Radar)', meta: 'LOCAL', run: () => { location.hash = '#projects'; openProjectModal('NetPulseApp'); } },
+    { label: 'Inspect: DinoRunner & UltraLudo', meta: 'LOCAL', run: () => { location.hash = '#projects'; openProjectModal('DinoRunner'); } },
     { label: `Copy Email (${EMAIL_ADDRESS})`, meta: 'ACTION', run: () => copyEmail() },
     { label: 'Toggle Dark / Light Theme', meta: 'THEME', run: () => document.getElementById('theme-toggle')?.click() }
   ];
