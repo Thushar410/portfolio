@@ -741,6 +741,16 @@ html[data-theme="light"] .monolith-ticker { color: var(--coral); }
   color: #d4ff00;
 }
 
+.tkh-wave {
+  display: block;
+  width: 100%;
+  height: 28px;
+  margin-top: 10px;
+  border-radius: 6px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+}
+
 .portrait-footer {
   display: flex;
   align-items: center;
@@ -1229,7 +1239,51 @@ html[data-theme="light"] .score-tag.volt { color: #121212; background: var(--vol
   justify-content: space-between;
   gap: 16px;
   transform-style: preserve-3d;
-  animation: cardIn 0.55s var(--ease-out-expo) both;
+  clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+  transition: transform 0.35s var(--ease-out-expo), border-color 0.3s ease, box-shadow 0.4s ease;
+}
+
+.project-card.entering {
+  animation: cardUnfold 0.65s var(--ease-out-expo) both;
+}
+
+@keyframes cardUnfold {
+  from {
+    opacity: 0;
+    clip-path: polygon(0 0, 0 0, 0 0, 0 100%, 0 100%, 0 100%);
+    transform: perspective(900px) rotateX(12deg) translateY(20px);
+  }
+  to {
+    opacity: 1;
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+    transform: perspective(900px) rotateX(0deg) translateY(0);
+  }
+}
+
+/* Diagonal Prism Sheen Sweep on Hover */
+.project-card::before,
+.bento-card::before,
+.ledger-row::before,
+.radar-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(420px circle at var(--mouse-x, 50%) var(--mouse-y, 50%), rgba(212, 255, 0, 0.12), transparent 55%),
+    linear-gradient(125deg, transparent 35%, rgba(255, 77, 46, 0.14) 48%, rgba(212, 255, 0, 0.18) 52%, transparent 65%);
+  background-size: 100% 100%, 240% 240%;
+  background-position: 0 0, 180% 180%;
+  opacity: 0;
+  transition: opacity 0.35s ease, background-position 0.85s var(--ease-out-expo);
+  pointer-events: none;
+}
+
+.project-card:hover::before,
+.bento-card:hover::before,
+.ledger-row:hover::before,
+.radar-card:hover::before {
+  opacity: 1;
+  background-position: 0 0, -40% -40%;
 }
 
 .project-card::after {
@@ -1247,9 +1301,39 @@ html[data-theme="light"] .score-tag.volt { color: #121212; background: var(--vol
 
 .project-card:hover::after { transform: scaleX(1); }
 
-@keyframes cardIn {
-  from { opacity: 0; transform: translateY(18px) scale(0.98); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+/* Multi-plane 3D Z-depth lift inside boxes */
+.project-card .project-top,
+.project-card .project-title-link,
+.project-card .project-actions {
+  transition: transform 0.4s var(--ease-out-expo), text-shadow 0.25s ease;
+}
+
+.project-card:hover .project-title-link {
+  transform: translateZ(18px);
+  animation: tkhChromatic 0.32s ease;
+}
+
+.project-card:hover .project-actions {
+  transform: translateZ(12px);
+}
+
+@keyframes tkhChromatic {
+  0% { text-shadow: -2px 0 var(--coral), 2px 0 var(--volt); }
+  50% { text-shadow: 2px 0 var(--coral), -2px 0 var(--volt); }
+  100% { text-shadow: none; }
+}
+
+.bento-card,
+.ledger-row,
+.radar-card,
+.activity-panel {
+  clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+}
+
+.ledger-row:hover .ledger-index {
+  animation: tkhChromatic 0.35s ease;
+  transform: scale(1.06);
+  transition: transform 0.35s var(--ease-spring);
 }
 
 .project-top {
@@ -1543,11 +1627,16 @@ html[data-theme="light"] .project-title-link:hover { color: var(--coral); }
   overflow-y: auto;
   border-radius: 20px;
   padding: 32px;
-  transform: scale(0.95) translateY(14px);
-  transition: transform 0.35s var(--ease-out-expo);
+  clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+  transform: translate(var(--origin-x, 0px), var(--origin-y, 24px)) scale(var(--origin-scale, 0.86));
+  opacity: 0;
+  transition: transform 0.48s var(--ease-out-expo), opacity 0.35s ease;
 }
 
-.modal-backdrop.open .modal-panel { transform: scale(1) translateY(0); }
+.modal-backdrop.open .modal-panel {
+  transform: translate(0, 0) scale(1);
+  opacity: 1;
+}
 
 .modal-close {
   position: absolute;
@@ -1636,21 +1725,41 @@ html[data-theme="light"] .project-title-link:hover { color: var(--coral); }
 .toast.show { transform: translateY(0); opacity: 1; }
 
 /* ==========================================================================
-   SCROLL REVEALS
+   DIAGONAL CYBER-IRIS SCROLL REVEALS
    ========================================================================== */
 .reveal-up,
 .reveal-scale {
   opacity: 0;
-  transition: opacity 0.75s var(--ease-out-expo), transform 0.75s var(--ease-out-expo), filter 0.75s var(--ease-out-expo);
+  transition:
+    opacity 0.72s var(--ease-out-expo),
+    transform 0.8s var(--ease-out-expo),
+    filter 0.72s var(--ease-out-expo);
 }
 
-.reveal-up { transform: translateY(28px); filter: blur(4px); }
-.reveal-scale { transform: scale(0.94); filter: blur(4px); }
+.reveal-up {
+  transform: perspective(900px) rotateX(6deg) translateY(24px);
+  filter: blur(4px);
+}
+
+.reveal-scale {
+  transform: scale(0.94);
+  filter: blur(4px);
+}
 
 .revealed {
   opacity: 1;
   transform: none;
   filter: blur(0);
+  animation: cyberIrisReveal 0.82s var(--ease-out-expo) backwards;
+}
+
+@keyframes cyberIrisReveal {
+  from {
+    clip-path: polygon(0 0, 0 0, 0 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
 }
 
 .delay-1 { transition-delay: 0.08s; }

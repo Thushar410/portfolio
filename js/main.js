@@ -376,6 +376,71 @@
   }
 
   /* ------------------------------------------------------------------------
+     2B. LIVE TKH SIGNAL OSCILLOSCOPE & SCROLL-VELOCITY ELASTIC SKEW
+     ------------------------------------------------------------------------ */
+  const waveCanvas = document.getElementById('tkh-wave');
+  const waveCtx = waveCanvas?.getContext('2d');
+  let pointerEnergy = 0;
+  let lastPointer = { x: 0, y: 0 };
+
+  window.addEventListener('mousemove', (e) => {
+    const speed = Math.hypot(e.clientX - lastPointer.x, e.clientY - lastPointer.y);
+    pointerEnergy = Math.min(1.6, pointerEnergy + speed * 0.015);
+    lastPointer = { x: e.clientX, y: e.clientY };
+  });
+
+  function renderWave(t = 0) {
+    if (!waveCanvas || !waveCtx) return;
+    const w = (waveCanvas.width = waveCanvas.clientWidth || 320);
+    const h = (waveCanvas.height = waveCanvas.clientHeight || 28);
+    waveCtx.clearRect(0, 0, w, h);
+
+    pointerEnergy *= 0.94;
+    const amp = 4.5 + pointerEnergy * 5.2;
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+
+    const drawLine = (color, freq, phase, factor) => {
+      waveCtx.beginPath();
+      for (let x = 0; x <= w; x += 3) {
+        const env = Math.sin((x / w) * Math.PI);
+        const y = h / 2 + Math.sin(x * freq + t * 0.0045 + phase) * amp * factor * env;
+        if (x === 0) waveCtx.moveTo(x, y);
+        else waveCtx.lineTo(x, y);
+      }
+      waveCtx.strokeStyle = color;
+      waveCtx.lineWidth = 1.5;
+      waveCtx.stroke();
+    };
+
+    drawLine(isLight ? '#121212' : '#d4ff00', 0.045, 0, 1);
+    drawLine(isLight ? '#e63b1f' : '#ff4d2e', 0.072, 1.8, 0.72);
+
+    if (!prefersReducedMotion) requestAnimationFrame(renderWave);
+  }
+  if (!prefersReducedMotion) requestAnimationFrame(renderWave);
+  else renderWave();
+
+  let lastScrollY = window.scrollY;
+  let currentSkew = 0;
+  const ribbonEl = document.querySelector('.volt-ribbon');
+  function updateElasticScroll() {
+    const dy = window.scrollY - lastScrollY;
+    lastScrollY = window.scrollY;
+    const targetSkew = Math.max(-1.1, Math.min(1.1, dy * 0.045));
+    currentSkew += (targetSkew - currentSkew) * 0.16;
+
+    if (Math.abs(currentSkew) > 0.01) {
+      if (ribbonEl) ribbonEl.style.transform = `skewY(${currentSkew.toFixed(2)}deg)`;
+      if (projectsGrid) projectsGrid.style.transform = `skewY(${(currentSkew * 0.45).toFixed(2)}deg)`;
+    } else {
+      if (ribbonEl) ribbonEl.style.transform = '';
+      if (projectsGrid) projectsGrid.style.transform = '';
+    }
+    if (!prefersReducedMotion) requestAnimationFrame(updateElasticScroll);
+  }
+  if (!prefersReducedMotion) requestAnimationFrame(updateElasticScroll);
+
+  /* ------------------------------------------------------------------------
      3. MORPHING LABEL CURSOR, SPOTLIGHT TRACKING & 3D TILT
      ------------------------------------------------------------------------ */
   const cursorPill = document.getElementById('cursor-pill');
@@ -535,6 +600,15 @@
     if (watermarkEl) {
       watermarkEl.style.transform = `translate(-50%, calc(-50% + ${(window.scrollY * 0.18).toFixed(1)}px))`;
     }
+
+    // Safety scroll-reveal check for fast scrolling
+    document.querySelectorAll('.reveal-up:not(.revealed), .reveal-scale:not(.revealed)').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight * 0.94 && r.bottom > 0) {
+        el.classList.add('revealed');
+        el.querySelectorAll('[data-count]').forEach(animateCounter);
+      }
+    });
 
     // Active section highlight
     let current = '';
@@ -743,36 +817,26 @@
   let allProjects = [...VERIFIED_PROJECTS];
   let activeFilter = 'all';
 
-  function renderProjects(filter = 'all') {
-    if (!projectsGrid) return;
-    activeFilter = filter;
-    const filtered = allProjects.filter((p) => {
-      if (filter === 'all') return true;
-      if (filter === 'github' || filter === 'local') return p.source === filter;
-      return p.category === filter;
-    });
+  function buildProjectCardHtml(proj, isNew, index) {
+    const titleEl = proj.repoUrl
+      ? `<a href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer" class="project-title-link">
+           <span>${escapeHtml(proj.title)}</span>
+           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+         </a>`
+      : `<button type="button" class="project-title-link proj-inspect-title" data-project="${escapeHtml(proj.name)}" style="background:none;border:none;color:inherit;text-align:left;cursor:pointer;">
+           <span>${escapeHtml(proj.title)}</span>
+           <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+         </button>`;
 
-    projectsGrid.innerHTML = filtered
-      .map((proj, i) => {
-        const titleEl = proj.repoUrl
-          ? `<a href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer" class="project-title-link">
-               <span>${escapeHtml(proj.title)}</span>
-               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
-             </a>`
-          : `<button type="button" class="project-title-link proj-inspect-title" data-project="${escapeHtml(proj.name)}" style="background:none;border:none;color:inherit;text-align:left;cursor:pointer;">
-               <span>${escapeHtml(proj.title)}</span>
-               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-             </button>`;
+    const primaryAction = proj.repoUrl
+      ? `<a href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer" class="proj-link">
+           <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+           <span>GitHub Repo ↗</span>
+         </a>`
+      : `<span class="proj-badge-local font-mono">LOCAL WORKSTATION BUILD</span>`;
 
-        const primaryAction = proj.repoUrl
-          ? `<a href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer" class="proj-link">
-               <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-               <span>GitHub Repo ↗</span>
-             </a>`
-          : `<span class="proj-badge-local font-mono">LOCAL WORKSTATION BUILD</span>`;
-
-        return `
-      <article class="project-card surface spotlight-card tilt-card" data-tilt-max="5" data-cursor="${proj.repoUrl ? 'OPEN ↗' : 'INSPECT'}" style="animation-delay:${i * 0.055}s">
+    return `
+      <article class="project-card surface spotlight-card tilt-card ${isNew ? 'entering' : ''}" data-name="${escapeHtml(proj.name)}" data-tilt-max="5" data-cursor="${proj.repoUrl ? 'OPEN ↗' : 'INSPECT'}" style="animation-delay:${isNew ? index * 0.05 : 0}s">
         <div>
           <div class="project-top">
             <span class="project-lang font-mono">
@@ -807,12 +871,51 @@
           </button>
         </div>
       </article>`;
-      })
+  }
+
+  function renderProjects(filter = 'all') {
+    if (!projectsGrid) return;
+    activeFilter = filter;
+    const filtered = allProjects.filter((p) => {
+      if (filter === 'all') return true;
+      if (filter === 'github' || filter === 'local') return p.source === filter;
+      return p.category === filter;
+    });
+
+    // FLIP Step 1: Capture First bounding rects of currently rendered cards
+    const firstRects = new Map();
+    projectsGrid.querySelectorAll('.project-card[data-name]').forEach((el) => {
+      firstRects.set(el.dataset.name, el.getBoundingClientRect());
+    });
+
+    projectsGrid.innerHTML = filtered
+      .map((proj, i) => buildProjectCardHtml(proj, !firstRects.has(proj.name), i))
       .join('');
+
+    // FLIP Step 2-4: Invert & Play smooth spatial glide for cards that stayed across filters
+    if (!prefersReducedMotion && firstRects.size > 0) {
+      projectsGrid.querySelectorAll('.project-card[data-name]').forEach((el) => {
+        const prev = firstRects.get(el.dataset.name);
+        if (!prev) return;
+        const next = el.getBoundingClientRect();
+        const dx = prev.left - next.left;
+        const dy = prev.top - next.top;
+        if (Math.abs(dx) > 1 || Math.abs(dy) > 1) {
+          el.style.transition = 'none';
+          el.style.transform = `translate(${dx}px, ${dy}px)`;
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              el.style.transition = 'transform 0.55s cubic-bezier(0.16, 1, 0.3, 1)';
+              el.style.transform = '';
+            });
+          });
+        }
+      });
+    }
 
     bindTiltCards();
     document.querySelectorAll('.proj-inspect-btn, .proj-inspect-title').forEach((btn) =>
-      btn.addEventListener('click', () => openProjectModal(btn.dataset.project))
+      btn.addEventListener('click', () => openProjectModal(btn.dataset.project, btn.closest('.project-card')))
     );
   }
 
@@ -845,9 +948,25 @@
   const projectModal = document.getElementById('project-modal');
   const modalContent = document.getElementById('modal-content');
 
-  function openProjectModal(repoName) {
+  function openProjectModal(repoName, sourceCard = null) {
     const proj = allProjects.find((p) => p.name === repoName);
     if (!proj || !projectModal || !modalContent) return;
+
+    const panel = projectModal.querySelector('.modal-panel');
+    if (panel) {
+      if (sourceCard) {
+        const rect = sourceCard.getBoundingClientRect();
+        const dx = rect.left + rect.width / 2 - window.innerWidth / 2;
+        const dy = rect.top + rect.height / 2 - window.innerHeight / 2;
+        panel.style.setProperty('--origin-x', `${dx.toFixed(1)}px`);
+        panel.style.setProperty('--origin-y', `${dy.toFixed(1)}px`);
+        panel.style.setProperty('--origin-scale', '0.52');
+      } else {
+        panel.style.setProperty('--origin-x', '0px');
+        panel.style.setProperty('--origin-y', '24px');
+        panel.style.setProperty('--origin-scale', '0.88');
+      }
+    }
 
     modalContent.innerHTML = `
       <span class="section-kicker font-mono">${escapeHtml(proj.categoryLabel)}</span>
