@@ -1,18 +1,16 @@
 # Thushar K H — AI, Big Data & Cyber Security Portfolio
 
-[![Portfolio Live](https://img.shields.io/badge/Live%20Portfolio-GitHub%20Pages-22d3ee?style=for-the-badge)](https://thushar410.github.io/portfolio/)
+[![Portfolio Live](https://img.shields.io/badge/Live%20Portfolio-GitHub%20Pages-d4ff00?style=for-the-badge)](https://thushar410.github.io/portfolio/)
 
-Interactive, animation-rich developer portfolio built for **Thushar K H** (`@Thushar410` on GitHub) — 1st Year **BCA (AI, Big Data Analysis & Cyber Security)** student at **Shree Devi College of Information Science, Mangalore**.
+An iconic **Carbon Noir, Acid Volt (`#D4FF00`), and Signal Vermilion (`#FF4D2E`)** editorial developer portfolio built for **Thushar K H** (`@Thushar410` on GitHub) — 1st Year **BCA (AI, Big Data Analysis & Cyber Security)** student at **Shree Devi College of Information Science, Mangalore**.
 
 ## Highlights
-- **Pure Software Identity**: Focused exclusively on AI/RAG architectures, Big Data analytics, Cyber Security, interactive web tools, and native Android apps (zero hardware).
-- **Kinetic UI & GPU-Accelerated Animations**:
-  - Interactive neural particle mesh canvas (`<canvas>`) with pointer attraction
-  - Magnetic spotlight cards & 3D perspective tilt
-  - Scramble-reveal role switcher, scroll progress beam, and SVG timeline progression
-  - Interactive bio terminal (`whoami`, `education`, `projects`, `stack`)
-  - Keyboard-first Command Palette (`Ctrl + K` / `Cmd + K`)
-  - Dark Obsidian & Clean Light theme toggle
+- **Signature Non-Cliché Design**: Zero dark-blue gradients — pairs matte Carbon Charcoal (`#0B0B0C`) & Warm Alabaster Ivory (`#F3EFE6`) themes with `Syne` editorial display typography.
+- **Kinetic UI & Transitions**:
+  - Split-shutter preloader (`00% → 100%`)
+  - Interactive magnetic compass vector-field `<canvas>` that aligns toward the pointer with click shockwaves
+  - Morphing label cursor (`EXPLORE`, `OPEN ↗`, `INSPECT`, `COPY`), laser scanner portrait monolith, and Acid-Volt marquee ribbon
+  - Scroll-linked watermark parallax, academic ledger progress rail, and `Ctrl + K` Command Palette
 - **All GitHub Projects Hyperlinked + Live GitHub Sync + Local Non-GitHub Works**:
   - **GitHub:** [c-visualizer](https://github.com/Thushar410/c-visualizer) ([Live Demo](https://thushar410.github.io/c-visualizer/)), [college-chatbot](https://github.com/Thushar410/college-chatbot), [hr-chatbot](https://github.com/Thushar410/hr-chatbot), [studymate](https://github.com/Thushar410/studymate)
   - **Local Workstation Builds:** `RDX_Assistant`, `claude-assistant`, `NetPulseApp`, `DinoRunner`, `UltraLudo`, `indian-constitution-digital-notes`

@@ -252,96 +252,112 @@
   };
 
   /* ------------------------------------------------------------------------
-     1. PRELOADER CURTAIN
+     1. KINETIC SHUTTER PRELOADER (00% -> 100%)
      ------------------------------------------------------------------------ */
   const preloader = document.getElementById('preloader');
-  window.addEventListener('load', () => {
-    setTimeout(() => preloader?.classList.add('done'), 650);
-  });
-  setTimeout(() => preloader?.classList.add('done'), 1800);
+  const preloaderCount = document.getElementById('preloader-count');
+  let bootPct = 0;
+  const bootTimer = setInterval(() => {
+    bootPct = Math.min(100, bootPct + 14);
+    if (preloaderCount) preloaderCount.textContent = `${String(bootPct).padStart(2, '0')}%`;
+    if (bootPct >= 100) {
+      clearInterval(bootTimer);
+      setTimeout(() => preloader?.classList.add('done'), 140);
+    }
+  }, 45);
+  setTimeout(() => {
+    clearInterval(bootTimer);
+    if (preloaderCount) preloaderCount.textContent = '100%';
+    preloader?.classList.add('done');
+  }, 900);
+
+  // Mangalore IST Live Clock
+  const istClock = document.getElementById('ist-clock');
+  function updateClock() {
+    if (!istClock) return;
+    const now = new Date();
+    const formatted = now.toLocaleTimeString('en-IN', {
+      timeZone: 'Asia/Kolkata',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false
+    });
+    istClock.textContent = `MLR ${formatted}`;
+  }
+  updateClock();
+  setInterval(updateClock, 15000);
 
   /* ------------------------------------------------------------------------
-     2. NEURAL PARTICLE MESH CANVAS
+     2. MAGNETIC COMPASS VECTOR-FIELD CANVAS (ICONIC CARBON & VOLT)
      ------------------------------------------------------------------------ */
-  const canvas = document.getElementById('neural-canvas');
+  const canvas = document.getElementById('vector-canvas');
   const ctx = canvas?.getContext('2d');
-  let particles = [];
+  let vectors = [];
   let ripples = [];
   let pointer = { x: -9999, y: -9999 };
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   window.addEventListener('click', (e) => {
     if (prefersReducedMotion) return;
-    ripples.push({ x: e.clientX, y: e.clientY, r: 4, alpha: 0.65 });
+    ripples.push({ x: e.clientX, y: e.clientY, r: 6, alpha: 0.75 });
   });
 
   function resizeCanvas() {
     if (!canvas) return;
     canvas.width = window.innerWidth;
     canvas.height = window.innerHeight;
-    const count = Math.min(72, Math.max(28, Math.floor((canvas.width * canvas.height) / 22000)));
-    particles = Array.from({ length: count }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      vx: (Math.random() - 0.5) * 0.45,
-      vy: (Math.random() - 0.5) * 0.45,
-      r: Math.random() * 1.8 + 1
-    }));
+    const spacing = canvas.width < 700 ? 64 : 56;
+    vectors = [];
+    for (let x = spacing / 2; x < canvas.width; x += spacing) {
+      for (let y = spacing / 2; y < canvas.height; y += spacing) {
+        vectors.push({ x, y, angle: 0 });
+      }
+    }
   }
 
-  function renderCanvas() {
+  function renderCanvas(time = 0) {
     if (!ctx || !canvas) return;
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     const isLight = document.documentElement.getAttribute('data-theme') === 'light';
-    const nodeColor = isLight ? 'rgba(8, 145, 178, 0.55)' : 'rgba(34, 211, 238, 0.65)';
-    const lineRGB = isLight ? '79, 70, 229' : '56, 189, 248';
+    const baseColor = isLight ? 'rgba(18, 18, 18, 0.14)' : 'rgba(245, 242, 235, 0.12)';
+    const activeColor = isLight ? '#e63b1f' : '#d4ff00';
 
-    for (let i = 0; i < particles.length; i++) {
-      const p = particles[i];
-      p.x += p.vx;
-      p.y += p.vy;
+    for (let i = 0; i < vectors.length; i++) {
+      const v = vectors[i];
+      const dx = pointer.x - v.x;
+      const dy = pointer.y - v.y;
+      const dist = Math.hypot(dx, dy);
+      const targetAngle =
+        dist < 240 ? Math.atan2(dy, dx) : Math.sin(time * 0.0006 + v.x * 0.005 + v.y * 0.005) * 0.45;
+      v.angle += (targetAngle - v.angle) * 0.12;
 
-      if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
-      if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
-
-      // Subtle pointer attraction
-      const dxm = pointer.x - p.x;
-      const dym = pointer.y - p.y;
-      const distM = Math.hypot(dxm, dym);
-      if (distM < 150 && distM > 1) {
-        p.x += (dxm / distM) * 0.45;
-        p.y += (dym / distM) * 0.45;
-      }
+      const near = dist < 170;
+      const len = near ? 10 : 6;
+      const cos = Math.cos(v.angle) * len;
+      const sin = Math.sin(v.angle) * len;
 
       ctx.beginPath();
-      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-      ctx.fillStyle = nodeColor;
-      ctx.fill();
-
-      for (let j = i + 1; j < particles.length; j++) {
-        const q = particles[j];
-        const dist = Math.hypot(p.x - q.x, p.y - q.y);
-        if (dist < 135) {
-          ctx.beginPath();
-          ctx.moveTo(p.x, p.y);
-          ctx.lineTo(q.x, q.y);
-          ctx.strokeStyle = `rgba(${lineRGB}, ${(1 - dist / 135) * 0.22})`;
-          ctx.lineWidth = 1;
-          ctx.stroke();
-        }
-      }
+      ctx.moveTo(v.x - cos, v.y - sin);
+      ctx.lineTo(v.x + cos, v.y + sin);
+      ctx.strokeStyle = near ? activeColor : baseColor;
+      ctx.globalAlpha = near ? Math.max(0.25, 1 - dist / 180) : 1;
+      ctx.lineWidth = near ? 1.6 : 1;
+      ctx.stroke();
     }
+    ctx.globalAlpha = 1;
 
-    // Expanding cyber click ripples
+    // Expanding Signal Vermilion & Volt click shockwaves
     for (let k = ripples.length - 1; k >= 0; k--) {
       const rp = ripples[k];
-      rp.r += 4.5;
-      rp.alpha *= 0.94;
+      rp.r += 5.5;
+      rp.alpha *= 0.93;
       ctx.beginPath();
       ctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(34, 211, 238, ${rp.alpha.toFixed(3)})`;
-      ctx.lineWidth = 1.6;
+      ctx.strokeStyle = isLight
+        ? `rgba(230, 59, 31, ${rp.alpha.toFixed(3)})`
+        : `rgba(212, 255, 0, ${rp.alpha.toFixed(3)})`;
+      ctx.lineWidth = 1.8;
       ctx.stroke();
       if (rp.alpha < 0.03) ripples.splice(k, 1);
     }
@@ -360,12 +376,12 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. CUSTOM CURSOR, SPOTLIGHT TRACKING & 3D TILT
+     3. MORPHING LABEL CURSOR, SPOTLIGHT TRACKING & 3D TILT
      ------------------------------------------------------------------------ */
-  const cursorRing = document.getElementById('cursor-ring');
+  const cursorPill = document.getElementById('cursor-pill');
   const cursorDot = document.getElementById('cursor-dot');
-  let ringX = 0;
-  let ringY = 0;
+  let pillX = 0;
+  let pillY = 0;
 
   if (window.matchMedia('(pointer: fine)').matches && !prefersReducedMotion) {
     window.addEventListener('mousemove', (e) => {
@@ -378,21 +394,23 @@
       }
     });
 
-    (function animateRing() {
-      ringX += (pointer.x - ringX) * 0.18;
-      ringY += (pointer.y - ringY) * 0.18;
-      if (cursorRing) {
-        cursorRing.style.left = `${ringX}px`;
-        cursorRing.style.top = `${ringY}px`;
+    (function animateCursor() {
+      pillX += (pointer.x - pillX) * 0.2;
+      pillY += (pointer.y - pillY) * 0.2;
+      if (cursorPill) {
+        cursorPill.style.left = `${pillX}px`;
+        cursorPill.style.top = `${pillY}px`;
       }
-      requestAnimationFrame(animateRing);
+      requestAnimationFrame(animateCursor);
     })();
 
     document.addEventListener('mouseover', (e) => {
-      if (e.target.closest('a, button, label, input, textarea, .project-card')) {
-        document.body.classList.add('cursor-hover');
+      const target = e.target.closest('[data-cursor]');
+      if (target && cursorPill) {
+        cursorPill.textContent = target.dataset.cursor;
+        document.body.classList.add('cursor-labeled');
       } else {
-        document.body.classList.remove('cursor-hover');
+        document.body.classList.remove('cursor-labeled');
       }
     });
   }
@@ -489,7 +507,8 @@
      ------------------------------------------------------------------------ */
   const scrollProgress = document.getElementById('scroll-progress');
   const timelineBeam = document.getElementById('timeline-beam');
-  const timelineEl = document.querySelector('.timeline');
+  const timelineEl = document.querySelector('.academic-ledger');
+  const watermarkEl = document.querySelector('.hero-watermark');
   const navLinks = Array.from(document.querySelectorAll('.nav-link'));
   const navIndicator = document.getElementById('nav-indicator');
 
@@ -511,6 +530,10 @@
       const viewMid = window.innerHeight * 0.65;
       const pct = Math.min(100, Math.max(0, ((viewMid - rect.top) / rect.height) * 100));
       timelineBeam.style.height = `${pct}%`;
+    }
+
+    if (watermarkEl) {
+      watermarkEl.style.transform = `translate(-50%, calc(-50% + ${(window.scrollY * 0.18).toFixed(1)}px))`;
     }
 
     // Active section highlight
@@ -583,7 +606,7 @@
     const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
     localStorage.setItem('thushar-theme', next);
-    showToast(`Theme switched to ${next.toUpperCase()} mode`);
+    showToast(`Theme switched to ${next === 'dark' ? 'CARBON NOIR' : 'ALABASTER INK'}`);
   });
 
   const mobileMenuBtn = document.getElementById('mobile-menu-btn');
@@ -688,7 +711,7 @@
           <div class="skill-bar-row">
             <div class="skill-bar-label">
               <span>${escapeHtml(b.name)}</span>
-              <span class="font-mono" style="color:var(--cyan)">${b.pct}%</span>
+              <span class="font-mono volt-text">${b.pct}%</span>
             </div>
             <div class="skill-track">
               <div class="skill-fill" style="width:${b.pct}%"></div>
@@ -749,7 +772,7 @@
           : `<span class="proj-badge-local font-mono">LOCAL WORKSTATION BUILD</span>`;
 
         return `
-      <article class="project-card glass spotlight-card tilt-card" data-tilt-max="6" style="animation-delay:${i * 0.055}s">
+      <article class="project-card surface spotlight-card tilt-card" data-tilt-max="5" data-cursor="${proj.repoUrl ? 'OPEN ↗' : 'INSPECT'}" style="animation-delay:${i * 0.055}s">
         <div>
           <div class="project-top">
             <span class="project-lang font-mono">
@@ -830,7 +853,7 @@
       <span class="section-kicker font-mono">${escapeHtml(proj.categoryLabel)}</span>
       <h2 style="font-size:1.65rem; margin-bottom:10px;">${escapeHtml(proj.title)}</h2>
       <p style="color:var(--text-muted); margin-bottom:18px;">${escapeHtml(proj.description)}</p>
-      <h4 class="font-mono" style="font-size:0.82rem; color:var(--cyan); margin-bottom:10px;">ARCHITECTURE HIGHLIGHTS</h4>
+      <h4 class="font-mono" style="font-size:0.82rem; color:var(--coral); margin-bottom:10px;">ARCHITECTURE HIGHLIGHTS</h4>
       <ul style="padding-left:20px; color:var(--text-muted); display:flex; flex-direction:column; gap:8px; margin-bottom:20px;">
         ${proj.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}
       </ul>
@@ -840,12 +863,12 @@
       <div style="display:flex; flex-wrap:wrap; gap:12px;">
         ${
           proj.repoUrl
-            ? `<a href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open GitHub Repository ↗</a>`
+            ? `<a href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-volt">Open GitHub Repository ↗</a>`
             : `<span class="proj-badge-local font-mono">Local Workstation Build (Ready for GitHub Upload)</span>`
         }
         ${
           proj.liveUrl
-            ? `<a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Launch Live Web App ↗</a>`
+            ? `<a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-coral">Launch Live Web App ↗</a>`
             : ''
         }
       </div>

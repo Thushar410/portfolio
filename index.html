@@ -5,77 +5,71 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Thushar K H — AI, Big Data &amp; Cyber Security Portfolio</title>
   <meta name="description" content="Portfolio of Thushar K H — 1st Year BCA in AI, Big Data Analysis & Cyber Security at Shree Devi College of Information Science, Mangalore. Building AI/RAG systems, interactive developer tools, and native software." />
-  <meta name="theme-color" content="#06080f" />
+  <meta name="theme-color" content="#0b0b0c" />
 
   <!-- Open Graph -->
   <meta property="og:title" content="Thushar K H — AI, Big Data & Cyber Security Portfolio" />
-  <meta property="og:description" content="Software-obsessed builder specializing in AI, Big Data Analytics, Cyber Security, and full-stack software engineering." />
+  <meta property="og:description" content="Pure software builder specializing in AI, Big Data Analytics, Cyber Security, and interactive engineering." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://thushar410.github.io/portfolio/" />
 
-  <!-- Google Fonts -->
+  <!-- Google Fonts: Syne (Avant-Garde Display) + Space Grotesk + Inter + JetBrains Mono -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="css/styles.css" />
 </head>
 <body>
-  <!-- Boot Preloader Curtain -->
+  <!-- Kinetic Shutter Preloader -->
   <div id="preloader" class="preloader" aria-hidden="true">
-    <div class="preloader-inner">
-      <div class="preloader-logo">
-        <span class="bracket">&lt;</span>THUSHAR K H<span class="dot">.dev</span><span class="bracket">/&gt;</span>
-      </div>
-      <div class="preloader-bar">
-        <div class="preloader-bar-fill"></div>
-      </div>
-      <p class="preloader-status font-mono">INITIALIZING NEURAL INTERFACE &amp; GITHUB TELEMETRY...</p>
+    <div class="shutter-top"></div>
+    <div class="shutter-bottom"></div>
+    <div class="preloader-center">
+      <div class="preloader-count font-mono" id="preloader-count">00%</div>
+      <div class="preloader-tag font-mono">THUSHAR K H // SOFTWARE &amp; AI ARCHIVE</div>
     </div>
   </div>
 
-  <!-- Ambient Aurora & Cyber Grid + Interactive Canvas & Spotlight -->
-  <div class="aurora-layer" aria-hidden="true">
-    <span class="aurora-orb orb-1"></span>
-    <span class="aurora-orb orb-2"></span>
-    <span class="aurora-orb orb-3"></span>
-    <div class="cyber-grid"></div>
-  </div>
-  <canvas id="neural-canvas" aria-hidden="true"></canvas>
-  <div id="cursor-ring" class="cursor-ring" aria-hidden="true"></div>
+  <!-- Magnetic Compass Vector-Field Canvas & Subtle Paper Grain -->
+  <canvas id="vector-canvas" aria-hidden="true"></canvas>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div id="cursor-pill" class="cursor-pill font-mono" aria-hidden="true"></div>
   <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
 
-  <!-- Top Scroll Progress Bar -->
+  <!-- Top Scroll Progress Line -->
   <div class="scroll-progress-track" aria-hidden="true">
     <div id="scroll-progress" class="scroll-progress-bar"></div>
   </div>
 
-  <!-- Floating Glass Navbar -->
+  <!-- Editorial Command Header -->
   <header class="navbar-wrapper">
-    <nav class="navbar glass" aria-label="Main Navigation">
+    <nav class="navbar surface" aria-label="Main Navigation">
       <a href="#hero" class="brand" aria-label="Thushar K H Home">
-        <span class="brand-pulse"></span>
+        <span class="brand-stamp font-mono">TKH</span>
         <span class="brand-text">THUSHAR <span class="accent">K H</span></span>
       </a>
 
       <div class="nav-links" id="nav-links">
         <div class="nav-indicator" id="nav-indicator"></div>
-        <a href="#about" class="nav-link" data-section="about">About</a>
-        <a href="#education" class="nav-link" data-section="education">Education</a>
-        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
-        <a href="#updates" class="nav-link" data-section="updates">Tech Radar</a>
-        <a href="#contact" class="nav-link" data-section="contact">Connect</a>
+        <a href="#about" class="nav-link" data-section="about">Identity</a>
+        <a href="#education" class="nav-link" data-section="education">Academic</a>
+        <a href="#projects" class="nav-link" data-section="projects">Works (10)</a>
+        <a href="#updates" class="nav-link" data-section="updates">Radar</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
       </div>
 
       <div class="nav-actions">
-        <button id="cmd-trigger" class="btn-icon-pill" type="button" title="Open Command Palette (Ctrl+K)" aria-label="Open Command Palette">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-          <span class="kbd-hint">Ctrl K</span>
+        <span class="ist-clock font-mono" id="ist-clock" title="Mangalore Local Time">MLR --:--</span>
+
+        <button id="cmd-trigger" class="btn-icon-pill" type="button" title="Command Palette (Ctrl+K)" aria-label="Open Command Palette">
+          <span class="font-mono">CMD</span>
+          <span class="kbd-hint">^K</span>
         </button>
 
-        <button id="theme-toggle" class="btn-icon" type="button" title="Toggle Theme" aria-label="Toggle Dark or Light Theme">
-          <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <button id="theme-toggle" class="btn-icon" type="button" title="Switch Carbon / Ivory Theme" aria-label="Toggle Carbon or Ivory Theme">
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
         </button>
 
         <button id="mobile-menu-btn" class="btn-icon mobile-only" type="button" aria-label="Toggle Menu" aria-expanded="false">
@@ -86,71 +80,77 @@
   </header>
 
   <!-- Mobile Drawer -->
-  <div id="mobile-drawer" class="mobile-drawer glass" aria-hidden="true">
-    <a href="#about" class="mobile-link">About Me</a>
-    <a href="#education" class="mobile-link">Education</a>
-    <a href="#projects" class="mobile-link">GitHub Projects</a>
-    <a href="#updates" class="mobile-link">Latest Tech Radar</a>
-    <a href="#contact" class="mobile-link">Connect</a>
-    <a href="https://github.com/Thushar410" target="_blank" rel="noopener noreferrer" class="mobile-link accent">GitHub Profile ↗</a>
+  <div id="mobile-drawer" class="mobile-drawer surface" aria-hidden="true">
+    <a href="#about" class="mobile-link">01 // Identity &amp; Stack</a>
+    <a href="#education" class="mobile-link">02 // Academic Trajectory</a>
+    <a href="#projects" class="mobile-link">03 // All Works (10)</a>
+    <a href="#updates" class="mobile-link">04 // Latest Tech Radar</a>
+    <a href="#contact" class="mobile-link">05 // Connect</a>
+    <a href="https://github.com/Thushar410" target="_blank" rel="noopener noreferrer" class="mobile-link accent">GitHub @Thushar410 ↗</a>
   </div>
 
   <main>
-    <!-- HERO SECTION -->
+    <!-- HERO: AVANT-GARDE MONOLITH SPREAD -->
     <section id="hero" class="hero section">
+      <div class="hero-watermark font-display" aria-hidden="true">SOFTWARE ONLY</div>
+
       <div class="container hero-grid">
         <div class="hero-content">
           <div class="status-pill reveal-up">
             <span class="live-dot"></span>
-            <span class="font-mono">BCA 1st Year · AI, Big Data &amp; Cyber Security · Mangalore</span>
+            <span class="font-mono">BCA 1ST YR · SHREE DEVI COLLEGE, MANGALORE</span>
           </div>
 
-          <h1 class="hero-title reveal-up delay-1">
-            Engineering Intelligent <br />
-            <span class="gradient-text">Software Systems</span><br />
-            <span class="role-line">
-              <span class="role-prefix font-mono">&gt;_</span>
-              <span id="role-scramble" class="role-scramble">AI &amp; RAG Architectures</span>
-            </span>
+          <h1 class="hero-title font-display reveal-up delay-1">
+            <span class="mask-line"><span>CODE.</span></span>
+            <span class="mask-line"><span class="volt-text">INTELLIGENCE.</span></span>
+            <span class="mask-line"><span class="outline-text">DEFENSE.</span></span>
           </h1>
 
+          <div class="role-line reveal-up delay-2">
+            <span class="role-prefix font-mono">[TRACK]</span>
+            <span id="role-scramble" class="role-scramble font-mono">AI &amp; RAG Architectures</span>
+          </div>
+
           <p class="hero-subtitle reveal-up delay-2">
-            I'm <strong>Thushar K H</strong> — deeply obsessed with the <strong>software &amp; digital tech frontier</strong> (purely code, algorithms, AI models, data pipelines, and cyber defense — <em>zero hardware</em>). Currently pursuing my 1st year BCA in <strong>AI, Big Data Analysis &amp; Cyber Security</strong> at <strong>Shree Devi College of Information Science, Mangalore</strong>.
+            I'm <strong>Thushar K H</strong> — relentlessly obsessed with the <strong>software, AI, Big Data &amp; Cyber Security</strong> frontier (<em>strictly code, models &amp; digital systems — zero hardware</em>). Currently pursuing my 1st Year BCA in <strong>AI, Big Data Analysis &amp; Cyber Security</strong>.
           </p>
 
           <div class="hero-ctas reveal-up delay-3">
-            <a href="#projects" class="btn btn-primary btn-shimmer magnetic">
-              <span>Explore GitHub Projects</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            <a href="#projects" class="btn btn-volt btn-shimmer magnetic" data-cursor="EXPLORE">
+              <span>Explore 10 Works</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
             </a>
-            <a href="https://github.com/Thushar410" target="_blank" rel="noopener noreferrer" class="btn btn-secondary magnetic">
+            <a href="https://github.com/Thushar410" target="_blank" rel="noopener noreferrer" class="btn btn-coral magnetic" data-cursor="GITHUB ↗">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
-              <span>GitHub: @Thushar410</span>
+              <span>@Thushar410</span>
             </a>
           </div>
 
           <div class="hero-metrics reveal-up delay-4">
-            <div class="metric-chip glass">
-              <span class="metric-value" data-count="100" data-suffix="%">0%</span>
-              <span class="metric-label">Software &amp; AI Driven</span>
+            <div class="metric-chip surface">
+              <span class="metric-value font-display" data-count="100" data-suffix="%">0%</span>
+              <span class="metric-label font-mono">PURE SOFTWARE</span>
             </div>
-            <div class="metric-chip glass">
-              <span class="metric-value">All A+</span>
-              <span class="metric-label">SSLC · GHS Soormabail</span>
+            <div class="metric-chip surface">
+              <span class="metric-value font-display">ALL A+</span>
+              <span class="metric-label font-mono">SSLC · SOORMABAIL</span>
             </div>
-            <div class="metric-chip glass">
-              <span class="metric-value" data-count="84.5" data-decimals="1" data-suffix="%">0%</span>
-              <span class="metric-label">PCMB · MSCHSS Neerchal</span>
+            <div class="metric-chip surface">
+              <span class="metric-value font-display" data-count="84.5" data-decimals="1" data-suffix="%">0%</span>
+              <span class="metric-label font-mono">PCMB · NEERCHAL</span>
             </div>
           </div>
         </div>
 
-        <!-- Holographic Portrait Frame -->
+        <!-- Architectural Monolith Portrait Frame -->
         <div class="hero-visual reveal-scale delay-2">
-          <div class="portrait-stage tilt-card" data-tilt-max="10">
-            <div class="orbital-ring ring-1"></div>
-            <div class="orbital-ring ring-2"></div>
-            <div class="portrait-card holo-border glass spotlight-card">
+          <div class="monolith-stage tilt-card" data-tilt-max="9" data-cursor="THUSHAR K H">
+            <div class="monolith-ticker font-mono" aria-hidden="true">
+              <span>THUSHAR K H · AI · BIG DATA · CYBER SECURITY · ZERO HARDWARE ·</span>
+            </div>
+
+            <div class="portrait-card surface spotlight-card">
               <div class="portrait-frame">
                 <img
                   id="profile-photo"
@@ -158,81 +158,85 @@
                   alt="Thushar K H — AI, Big Data & Cyber Security Developer"
                   onerror="this.onerror=null; this.src='assets/profile-placeholder.svg';"
                 />
-                <div class="scanline-overlay" aria-hidden="true"></div>
                 <div class="laser-sweep" aria-hidden="true"></div>
                 <span class="hud-corner tl" aria-hidden="true"></span>
                 <span class="hud-corner tr" aria-hidden="true"></span>
                 <span class="hud-corner bl" aria-hidden="true"></span>
                 <span class="hud-corner br" aria-hidden="true"></span>
+                <span class="frame-coords font-mono" aria-hidden="true">12.9141° N // 74.8560° E</span>
               </div>
 
               <div class="portrait-footer">
                 <div>
-                  <div class="portrait-name">Thushar K H</div>
-                  <div class="portrait-role font-mono">AI · Big Data · Cyber Security</div>
+                  <div class="portrait-name font-display">THUSHAR K H</div>
+                  <div class="portrait-role font-mono">AI · BIG DATA · CYBER</div>
                 </div>
                 <span class="portrait-status font-mono">
                   <span class="live-dot"></span>
-                  DEV
+                  1ST YR BCA
                 </span>
               </div>
             </div>
 
-            <!-- Floating Telemetry Badges -->
-            <div class="floating-badge badge-top glass font-mono">
-              <span class="badge-dot cyan"></span>
-              <span>Shree Devi College · Mangalore</span>
-            </div>
-            <div class="floating-badge badge-bottom glass font-mono">
-              <span class="badge-dot emerald"></span>
-              <span>No Hardware · Pure Software Stack</span>
-            </div>
+            <div class="monolith-stamp font-mono">NO HARDWARE // PURE CODE</div>
           </div>
         </div>
       </div>
-
-      <a href="#about" class="scroll-cue" aria-label="Scroll to About section">
-        <span class="mouse-outline"><span class="mouse-wheel"></span></span>
-        <span class="font-mono">SCROLL</span>
-      </a>
     </section>
 
-    <!-- ABOUT ME & SOFTWARE BENTO SECTION -->
+    <!-- ICONIC ACID-VOLT RIBBON MARQUEE -->
+    <div class="volt-ribbon" aria-label="Identity Ticker">
+      <div class="volt-ribbon-track font-mono">
+        <span>⚡ 0% HARDWARE — 100% SOFTWARE ARCHITECTURE</span>
+        <span>✦ THUSHAR K H</span>
+        <span>🧠 RAG &amp; AGENTIC AI</span>
+        <span>📊 BIG DATA PIPELINES</span>
+        <span>🛡️ CYBER SECURITY &amp; GUARDRAILS</span>
+        <span>📱 KOTLIN JETPACK COMPOSE</span>
+        <span>⚡ 0% HARDWARE — 100% SOFTWARE ARCHITECTURE</span>
+        <span>✦ THUSHAR K H</span>
+        <span>🧠 RAG &amp; AGENTIC AI</span>
+        <span>📊 BIG DATA PIPELINES</span>
+        <span>🛡️ CYBER SECURITY &amp; GUARDRAILS</span>
+        <span>📱 KOTLIN JETPACK COMPOSE</span>
+      </div>
+    </div>
+
+    <!-- 01 // ABOUT & SOFTWARE OBSESSION -->
     <section id="about" class="section">
       <div class="container">
         <div class="section-header reveal-up">
-          <span class="section-kicker font-mono">// 01. IDENTITY &amp; OBSESSION</span>
-          <h2 class="section-title">Pure Software. <span class="gradient-text">Built for Tomorrow's Tech.</span></h2>
+          <span class="section-kicker font-mono">01 // IDENTITY &amp; TERMINAL</span>
+          <h2 class="section-title font-display">Pure Software.<br /><span class="volt-text">Zero Hardware.</span></h2>
           <p class="section-desc">
-            From acing every SSLC subject to diving head-first into Artificial Intelligence, Big Data pipelines, and Cyber Security — my obsession lies strictly in software engineering, intelligent systems, and code that solves real problems.
+            From earning A+ across every SSLC subject to diving deep into AI, Big Data Analytics, and Cyber Security — my obsession is strictly inside the digital &amp; software layer.
           </p>
         </div>
 
         <div class="bento-grid">
-          <!-- Narrative Card -->
-          <article class="bento-card bento-wide glass spotlight-card reveal-up">
-            <div class="card-tag font-mono">CORE MINDSET</div>
-            <h3>Why Software &amp; Emerging Tech Only?</h3>
+          <article class="bento-card surface spotlight-card reveal-up">
+            <div class="card-tag font-mono">SOFTWARE MANIFESTO</div>
+            <h3 class="font-display">Why I Build Exclusively in Software</h3>
             <p>
-              While hardware has its place, my passion lives entirely inside the <strong>digital architecture layer</strong>: training and orchestrating AI agents, designing RAG (Retrieval-Augmented Generation) knowledge pipelines, querying massive datasets, defending applications against vulnerabilities, and shipping interactive developer &amp; mobile experiences.
+              My focus lives 100% inside algorithms, retrieval-augmented intelligence, high-throughput data systems, defensive cybersecurity patterns, and expressive UI engineering. No soldering irons, no physical circuits — just clean architecture that runs everywhere.
             </p>
             <div class="pill-row">
               <span class="tech-pill">Artificial Intelligence</span>
               <span class="tech-pill">Big Data Analysis</span>
               <span class="tech-pill">Cyber Security</span>
-              <span class="tech-pill">RAG &amp; Vector DBs</span>
+              <span class="tech-pill">RAG &amp; Vector Search</span>
               <span class="tech-pill">Android (Kotlin)</span>
               <span class="tech-pill">Interactive Web</span>
             </div>
           </article>
 
-          <!-- Interactive Terminal Card -->
-          <article class="bento-card bento-terminal glass spotlight-card reveal-up delay-1">
+          <!-- Interactive Terminal -->
+          <article class="bento-card bento-terminal surface spotlight-card reveal-up delay-1">
             <div class="terminal-topbar">
               <div class="terminal-dots">
-                <span class="dot-red"></span>
-                <span class="dot-amber"></span>
-                <span class="dot-green"></span>
+                <span class="dot-coral"></span>
+                <span class="dot-volt"></span>
+                <span class="dot-bone"></span>
               </div>
               <span class="terminal-title font-mono">thushar-kh@ai-cyber-lab:~</span>
             </div>
@@ -240,7 +244,7 @@
               <div class="t-line"><span class="t-prompt">$</span> whoami</div>
               <div class="t-out">Thushar K H · 1st Year BCA (AI, Big Data &amp; Cyber Security) @ Shree Devi College, Mangalore</div>
               <div class="t-line"><span class="t-prompt">$</span> focus --exclude-hardware</div>
-              <div class="t-out accent-cyan">100% Software: LLM/RAG Systems, Data Engineering, Cyber Defense &amp; Native Apps.</div>
+              <div class="t-out accent-volt">100% Software: LLM/RAG Systems, Data Engineering, Cyber Defense &amp; Native Apps.</div>
             </div>
             <div class="terminal-quick-cmds">
               <button class="t-chip" data-cmd="education">education</button>
@@ -250,16 +254,16 @@
             </div>
             <form id="terminal-form" class="terminal-input-row">
               <span class="t-prompt font-mono">$</span>
-              <input id="terminal-input" type="text" class="font-mono" placeholder="Type a command (help, stack, projects)..." autocomplete="off" />
+              <input id="terminal-input" type="text" class="font-mono" placeholder="Run command (help, stack, projects)..." autocomplete="off" />
             </form>
           </article>
 
-          <!-- Interactive Domain Mastery Switcher -->
-          <article class="bento-card bento-full glass spotlight-card reveal-up delay-2">
+          <!-- Interactive Domain Mastery -->
+          <article class="bento-card bento-full surface spotlight-card reveal-up delay-2">
             <div class="domain-header">
               <div>
                 <div class="card-tag font-mono">TECH INDUSTRY ALIGNMENT</div>
-                <h3>Explore My Core Software Tracks</h3>
+                <h3 class="font-display">Core Software Engineering Tracks</h3>
               </div>
               <div class="domain-tabs" role="tablist" aria-label="Skill Domains">
                 <button class="domain-tab active" data-domain="ai" role="tab" aria-selected="true">AI &amp; RAG</button>
@@ -268,108 +272,92 @@
                 <button class="domain-tab" data-domain="software" role="tab" aria-selected="false">Web &amp; Mobile</button>
               </div>
             </div>
+            <div id="domain-panel" class="domain-panel"></div>
+          </article>
+        </div>
+      </div>
+    </section>
 
-            <div id="domain-panel" class="domain-panel">
-              <!-- Populated dynamically by JS with smooth cross-fade -->
+    <!-- 02 // ACADEMIC LEDGER -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-header reveal-up">
+          <span class="section-kicker font-mono">02 // ACADEMIC TRAJECTORY</span>
+          <h2 class="section-title font-display">Built on Discipline.<br /><span class="coral-text">Driven by Curiosity.</span></h2>
+        </div>
+
+        <div class="academic-ledger">
+          <div class="ledger-progress-rail" aria-hidden="true">
+            <div id="timeline-beam" class="ledger-beam"></div>
+          </div>
+
+          <article class="ledger-row surface spotlight-card reveal-up">
+            <div class="ledger-index font-display volt-text">01</div>
+            <div class="ledger-body">
+              <div class="ledger-meta font-mono">
+                <span class="ledger-badge volt">CURRENT · 1ST YEAR</span>
+                <span>MANGALORE, KARNATAKA</span>
+              </div>
+              <h3 class="font-display">Shree Devi College of Information Science</h3>
+              <p class="ledger-degree">BCA in Artificial Intelligence, Big Data Analysis &amp; Cyber Security</p>
+              <p class="ledger-desc">
+                Engineering software foundations across AI workflows, large-scale data analysis, C memory internals, and modern cybersecurity defense systems.
+              </p>
+            </div>
+          </article>
+
+          <article class="ledger-row surface spotlight-card reveal-up delay-1">
+            <div class="ledger-index font-display coral-text">02</div>
+            <div class="ledger-body">
+              <div class="ledger-meta font-mono">
+                <span class="ledger-badge">CLASS 11 – 12</span>
+                <span class="score-tag coral">84.5% IN PCMB</span>
+              </div>
+              <h3 class="font-display">MSCHSS Neerchal</h3>
+              <p class="ledger-degree">Higher Secondary Science — PCMB</p>
+              <p class="ledger-desc">
+                Completed Class 11 &amp; 12 in Physics, Chemistry, Mathematics, and Biology with <strong>84.5%</strong>, building sharp analytical and mathematical rigor.
+              </p>
+            </div>
+          </article>
+
+          <article class="ledger-row surface spotlight-card reveal-up delay-2">
+            <div class="ledger-index font-display">03</div>
+            <div class="ledger-body">
+              <div class="ledger-meta font-mono">
+                <span class="ledger-badge">CLASS 1 – 10 · SSLC</span>
+                <span class="score-tag volt">ALL SUBJECTS A+</span>
+              </div>
+              <h3 class="font-display">GHS Soormabail</h3>
+              <p class="ledger-degree">SSLC (10th Standard) — Full A+ Distinction</p>
+              <p class="ledger-desc">
+                Studied from 1st through 10th standard and achieved <strong>A+ in every single subject in SSLC</strong>, setting a high benchmark for precision and consistency.
+              </p>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- EDUCATION JOURNEY SECTION -->
-    <section id="education" class="section">
-      <div class="container">
-        <div class="section-header reveal-up">
-          <span class="section-kicker font-mono">// 02. ACADEMIC FOUNDATION</span>
-          <h2 class="section-title">Milestones &amp; <span class="gradient-text">Academic Trajectory</span></h2>
-          <p class="section-desc">
-            A consistent track record of academic discipline — evolving from strong fundamentals in school and science into specialized university engineering in AI, Big Data, and Cyber Security.
-          </p>
-        </div>
-
-        <div class="timeline">
-          <div class="timeline-track" aria-hidden="true">
-            <div id="timeline-beam" class="timeline-beam"></div>
-          </div>
-
-          <!-- College -->
-          <div class="timeline-item reveal-up">
-            <div class="timeline-node active-node">
-              <span class="node-pulse"></span>
-            </div>
-            <div class="timeline-card glass spotlight-card">
-              <div class="timeline-meta">
-                <span class="timeline-badge current font-mono">CURRENT · 1ST YEAR</span>
-                <span class="timeline-loc font-mono">Mangalore, Karnataka</span>
-              </div>
-              <h3>Shree Devi College of Information Science</h3>
-              <p class="timeline-degree">BCA in Artificial Intelligence, Big Data Analysis &amp; Cyber Security</p>
-              <p class="timeline-summary">
-                Building a deep software-first foundation across machine learning workflows, big data processing, algorithmic problem solving, C memory internals, and modern cybersecurity defense practices.
-              </p>
-              <div class="pill-row">
-                <span class="tech-pill">AI &amp; Machine Learning</span>
-                <span class="tech-pill">Big Data Analytics</span>
-                <span class="tech-pill">Cyber Security</span>
-              </div>
-            </div>
-          </div>
-
-          <!-- 11-12 -->
-          <div class="timeline-item reveal-up delay-1">
-            <div class="timeline-node"></div>
-            <div class="timeline-card glass spotlight-card">
-              <div class="timeline-meta">
-                <span class="timeline-badge font-mono">CLASS 11 – 12 · HIGHER SECONDARY</span>
-                <span class="timeline-score font-mono">84.5% IN PCMB</span>
-              </div>
-              <h3>MSCHSS Neerchal</h3>
-              <p class="timeline-degree">Higher Secondary Science Stream — PCMB</p>
-              <p class="timeline-summary">
-                Completed Class 11 &amp; 12 in Physics, Chemistry, Mathematics, and Biology with <strong>84.5%</strong>, sharpening quantitative reasoning, analytical modeling, and scientific problem solving.
-              </p>
-            </div>
-          </div>
-
-          <!-- 1-10 -->
-          <div class="timeline-item reveal-up delay-2">
-            <div class="timeline-node"></div>
-            <div class="timeline-card glass spotlight-card">
-              <div class="timeline-meta">
-                <span class="timeline-badge font-mono">CLASS 1 – 10 · SSLC</span>
-                <span class="timeline-score emerald font-mono">EVERY SUBJECT A+</span>
-              </div>
-              <h3>GHS Soormabail</h3>
-              <p class="timeline-degree">Primary to SSLC (10th Standard) — Full A+ Distinction</p>
-              <p class="timeline-summary">
-                Studied from 1st through 10th standard and achieved <strong>A+ in every single subject in SSLC</strong>, establishing an early habit of curiosity, precision, and excellence.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- GITHUB PROJECTS SECTION -->
+    <!-- 03 // COMPLETE ENGINEERING WORKS (GITHUB + LOCAL) -->
     <section id="projects" class="section">
       <div class="container">
         <div class="section-header-row reveal-up">
           <div>
-            <span class="section-kicker font-mono">// 03. COMPLETE ENGINEERING CATALOG</span>
-            <h2 class="section-title">GitHub &amp; Local <span class="gradient-text">Software Works</span></h2>
+            <span class="section-kicker font-mono">03 // COMPLETE ENGINEERING CATALOG</span>
+            <h2 class="section-title font-display">GitHub &amp; Local <span class="volt-text">Works (10)</span></h2>
             <p class="section-desc">
-              Every repository on <a href="https://github.com/Thushar410" target="_blank" rel="noopener noreferrer" class="inline-link">github.com/Thushar410 ↗</a> is directly hyperlinked below, alongside my local non-GitHub software builds. Click <strong>Inspect ↗</strong> on any card to explore its architecture.
+              All repositories on <a href="https://github.com/Thushar410" target="_blank" rel="noopener noreferrer" class="inline-link">github.com/Thushar410 ↗</a> are directly hyperlinked alongside my local workstation software builds.
             </p>
           </div>
 
-          <div class="github-sync-badge glass font-mono" id="github-sync-status">
+          <div class="github-sync-badge surface font-mono" id="github-sync-status">
             <span class="live-dot"></span>
             <span>Syncing GitHub API...</span>
           </div>
         </div>
 
-        <!-- Animated Filter Bar -->
+        <!-- Animated Filter Bar + View Mode Switcher -->
         <div class="filter-bar reveal-up">
           <div class="filter-pills" id="project-filters">
             <button class="filter-btn active" data-filter="all">All Works (10)</button>
@@ -380,119 +368,93 @@
             <button class="filter-btn" data-filter="web">Web &amp; Tools</button>
           </div>
           <a href="https://github.com/Thushar410?tab=repositories" target="_blank" rel="noopener noreferrer" class="btn-outline-sm font-mono">
-            View All Repositories on GitHub ↗
+            GitHub Repositories ↗
           </a>
         </div>
 
-        <!-- Projects Grid -->
-        <div id="projects-grid" class="projects-grid">
-          <!-- Rendered by JS from verified GitHub data + live GitHub API enrichment -->
-        </div>
+        <div id="projects-grid" class="projects-grid"></div>
       </div>
     </section>
 
-    <!-- LATEST TECH UPDATES & INDUSTRY RADAR -->
+    <!-- 04 // TECH INDUSTRY RADAR & LIVE GITHUB STREAM -->
     <section id="updates" class="section">
       <div class="container">
         <div class="section-header reveal-up">
-          <span class="section-kicker font-mono">// 04. LATEST TECH RADAR &amp; LIVE UPDATES</span>
-          <h2 class="section-title">What's Exciting Every <span class="gradient-text">Tech Industry</span></h2>
-          <p class="section-desc">
-            Continuous software engineering momentum — tracking frontier AI workflows, Big Data retrieval systems, cybersecurity guardrails, and live GitHub activity.
-          </p>
-        </div>
-
-        <!-- Marquee Ticker -->
-        <div class="marquee-shell glass reveal-up" aria-label="Technology Focus Areas">
-          <div class="marquee-track font-mono">
-            <span>⚡ AGENTIC AI WORKFLOWS</span>
-            <span>🧠 RAG &amp; VECTOR DATABASES (FAISS / CHROMA)</span>
-            <span>🛡️ ZERO-TRUST &amp; LLM GUARDRAILS</span>
-            <span>📊 BIG DATA STREAM ANALYTICS</span>
-            <span>📱 JETPACK COMPOSE + ROOM DB</span>
-            <span>🖥️ CLIENT-SIDE INTERACTIVE VISUALIZERS</span>
-            <span>⚡ AGENTIC AI WORKFLOWS</span>
-            <span>🧠 RAG &amp; VECTOR DATABASES (FAISS / CHROMA)</span>
-            <span>🛡️ ZERO-TRUST &amp; LLM GUARDRAILS</span>
-            <span>📊 BIG DATA STREAM ANALYTICS</span>
-            <span>📱 JETPACK COMPOSE + ROOM DB</span>
-            <span>🖥️ CLIENT-SIDE INTERACTIVE VISUALIZERS</span>
-          </div>
+          <span class="section-kicker font-mono">04 // LATEST TECH RADAR</span>
+          <h2 class="section-title font-display">Built for Modern <span class="coral-text">Tech Industries</span></h2>
         </div>
 
         <div class="updates-grid">
-          <!-- Tech Industry Spotlight Cards -->
           <div class="radar-cards reveal-up">
-            <article class="radar-card glass spotlight-card">
-              <div class="radar-top">
-                <span class="radar-tag cyan font-mono">AI &amp; AGENTS · 2026</span>
-                <span class="radar-status font-mono">ACTIVE BUILD</span>
+            <article class="radar-card surface spotlight-card">
+              <div class="radar-top font-mono">
+                <span class="volt-text">01 // AGENTIC AI &amp; RAG</span>
+                <span class="radar-status">ACTIVE BUILD</span>
               </div>
-              <h3>Production RAG &amp; Domain-Grounded Chatbots</h3>
-              <p>Designing hybrid retrieval pipelines with FAISS, Chroma, local SentenceTransformers embeddings, Groq inference, and GPT-4o guardrails that keep enterprise &amp; campus assistants factual.</p>
+              <h3 class="font-display">Grounded Chatbots, FastAPI Streaming &amp; Offline Voice OS</h3>
+              <p>From FAISS/Chroma enterprise RAG assistants to SSE-streamed Gemini Artifacts and local JARVIS-class voice intelligence (RDX) — shipping end-to-end AI software.</p>
             </article>
 
-            <article class="radar-card glass spotlight-card">
-              <div class="radar-top">
-                <span class="radar-tag indigo font-mono">BIG DATA &amp; SYSTEMS</span>
-                <span class="radar-status font-mono">EXPLORING</span>
+            <article class="radar-card surface spotlight-card">
+              <div class="radar-top font-mono">
+                <span class="coral-text">02 // BIG DATA &amp; TELEMETRY</span>
+                <span class="radar-status">EXPLORING</span>
               </div>
-              <h3>High-Speed Indexing &amp; Memory Internals</h3>
-              <p>Bridging low-level memory mastery (pointers, stack vs. heap allocation, algorithmic complexity) with semantic vector indexing for scalable data retrieval.</p>
+              <h3 class="font-display">Vector Indexing, Signal Telemetry &amp; Memory Internals</h3>
+              <p>Connecting semantic vector pipelines, real-time 4G/5G SNR radio telemetry, and low-level C pointer memory visualization.</p>
             </article>
 
-            <article class="radar-card glass spotlight-card">
-              <div class="radar-top">
-                <span class="radar-tag emerald font-mono">CYBER SECURITY</span>
-                <span class="radar-status font-mono">CORE TRACK</span>
+            <article class="radar-card surface spotlight-card">
+              <div class="radar-top font-mono">
+                <span class="volt-text">03 // CYBER SECURITY</span>
+                <span class="radar-status">CORE TRACK</span>
               </div>
-              <h3>Application Security &amp; AI Safety Guardrails</h3>
-              <p>Implementing prompt-safety escalation flows, secure environment hygiene, and defensive coding patterns across Python AI services, Android apps, and web interfaces.</p>
+              <h3 class="font-display">AI Guardrails, Sandboxed Execution &amp; Memory Safety</h3>
+              <p>Applying prompt escalation guardrails, isolated iframe artifact sandboxes, secret-key hygiene, and memory safety awareness across every stack.</p>
             </article>
           </div>
 
-          <!-- Live GitHub Activity Feed -->
-          <aside class="activity-panel glass spotlight-card reveal-up delay-1">
+          <aside class="activity-panel surface spotlight-card reveal-up delay-1">
             <div class="activity-header">
               <div>
                 <div class="card-tag font-mono">LIVE TELEMETRY</div>
-                <h3>GitHub Activity Stream</h3>
+                <h3 class="font-display">GitHub Activity</h3>
               </div>
               <a href="https://github.com/Thushar410" target="_blank" rel="noopener noreferrer" class="inline-link font-mono">@Thushar410 ↗</a>
             </div>
             <div id="github-activity-feed" class="activity-list font-mono">
-              <div class="activity-skeleton">Fetching latest public GitHub commits &amp; updates...</div>
+              <div class="activity-skeleton">Fetching latest public GitHub activity...</div>
             </div>
           </aside>
         </div>
       </div>
     </section>
 
-    <!-- CONTACT SECTION -->
+    <!-- 05 // CONTACT -->
     <section id="contact" class="section">
       <div class="container">
-        <div class="contact-card glass spotlight-card reveal-up">
+        <div class="contact-card surface spotlight-card reveal-up">
           <div class="contact-left">
-            <span class="section-kicker font-mono">// 05. LET'S BUILD THE FUTURE</span>
-            <h2 class="section-title">Ready to Collaborate with <span class="gradient-text">Innovative Teams</span></h2>
+            <span class="section-kicker font-mono">05 // INITIATE CONTACT</span>
+            <h2 class="section-title font-display">Let's Engineer <span class="volt-text">What's Next</span></h2>
             <p class="section-desc">
-              Looking for a relentless, software-obsessed BCA student specializing in AI, Big Data, and Cyber Security for internships, open-source collaborations, hackathons, or ambitious tech builds? Let's connect.
+              Open to software internships, AI/RAG collaborations, cybersecurity research, and hackathon teams. Reach out directly below.
             </p>
 
             <div class="contact-links">
-              <button id="copy-email-btn" type="button" class="contact-chip glass">
+              <button id="copy-email-btn" type="button" class="contact-chip surface" data-cursor="COPY">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
                 <span>thushar410@gmail.com</span>
                 <span class="copy-tag font-mono">COPY</span>
               </button>
 
-              <a href="https://github.com/Thushar410" target="_blank" rel="noopener noreferrer" class="contact-chip glass">
+              <a href="https://github.com/Thushar410" target="_blank" rel="noopener noreferrer" class="contact-chip surface" data-cursor="OPEN ↗">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
                 <span>github.com/Thushar410</span>
                 <span class="copy-tag font-mono">OPEN ↗</span>
               </a>
 
-              <a href="https://instagram.com/_7hushar_" target="_blank" rel="noopener noreferrer" class="contact-chip glass">
+              <a href="https://instagram.com/_7hushar_" target="_blank" rel="noopener noreferrer" class="contact-chip surface" data-cursor="IG ↗">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
                 <span>@_7hushar_</span>
                 <span class="copy-tag font-mono">IG ↗</span>
@@ -513,9 +475,9 @@
               <label for="sender-msg" class="font-mono">MESSAGE</label>
               <textarea id="sender-msg" rows="3" required placeholder="Let's talk about AI, Big Data, Cyber Security, or software engineering..."></textarea>
             </div>
-            <button type="submit" class="btn btn-primary full-width magnetic">
-              <span>Send Message via Mail Client</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            <button type="submit" class="btn btn-volt full-width magnetic" data-cursor="SEND">
+              <span>Transmit Message</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
             </button>
           </form>
         </div>
@@ -525,18 +487,18 @@
 
   <footer class="footer">
     <div class="container footer-inner">
-      <p class="font-mono">Designed &amp; Engineered by <strong>Thushar K H</strong> · Pure Software Portfolio</p>
+      <p class="font-mono">THUSHAR K H // CARBON-VOLT EDITION · PURE SOFTWARE PORTFOLIO</p>
       <div class="footer-links font-mono">
         <a href="https://github.com/Thushar410" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://github.com/Thushar410/portfolio" target="_blank" rel="noopener noreferrer">Portfolio Source</a>
+        <a href="https://github.com/Thushar410/portfolio" target="_blank" rel="noopener noreferrer">Source</a>
         <a href="https://thushar410.github.io/c-visualizer/" target="_blank" rel="noopener noreferrer">C-Viz Live</a>
       </div>
     </div>
   </footer>
 
-  <!-- Project Architecture Inspector Modal -->
+  <!-- Project Architecture Drawer/Modal -->
   <div id="project-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
-    <div class="modal-panel glass">
+    <div class="modal-panel surface">
       <button id="modal-close" class="modal-close" type="button" aria-label="Close modal">✕</button>
       <div id="modal-content"></div>
     </div>
@@ -544,10 +506,10 @@
 
   <!-- Command Palette (Ctrl + K) -->
   <div id="cmd-palette" class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Command Palette" aria-hidden="true">
-    <div class="cmd-panel glass">
+    <div class="cmd-panel surface">
       <div class="cmd-search-row">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="cmd-input" type="text" placeholder="Jump to section, open GitHub repo, or run action..." autocomplete="off" />
+        <input id="cmd-input" type="text" placeholder="Jump to section, open GitHub repo, or inspect local build..." autocomplete="off" />
         <span class="kbd-hint">ESC</span>
       </div>
       <div id="cmd-results" class="cmd-results"></div>
@@ -555,7 +517,7 @@
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast" class="toast glass font-mono" role="status" aria-live="polite"></div>
+  <div id="toast" class="toast surface font-mono" role="status" aria-live="polite"></div>
 
   <script src="js/main.js"></script>
 </body>
