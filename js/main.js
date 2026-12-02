@@ -1,0 +1,877 @@
+/* ==========================================================================
+   THUSHAR PORTFOLIO — INTERACTIVE ANIMATIONS, GITHUB LIVE SYNC & UI ENGINE
+   ========================================================================== */
+
+(() => {
+  'use strict';
+
+  const GITHUB_USERNAME = 'Thushar410';
+  const EMAIL_ADDRESS = 'thushar410@gmail.com';
+
+  // Verified GitHub Projects Catalog (auto-enriched by GitHub REST API on load)
+  const VERIFIED_PROJECTS = [
+    {
+      name: 'c-visualizer',
+      title: 'C-Viz — Interactive C Memory & Pointer Visualizer',
+      category: 'web',
+      categoryLabel: 'WEB & SYSTEMS VISUALIZER',
+      language: 'JavaScript',
+      langColor: '#f7df1e',
+      repoUrl: 'https://github.com/Thushar410/c-visualizer',
+      liveUrl: 'https://thushar410.github.io/c-visualizer/',
+      description:
+        'A 100% client-side interactive C RAM & pointer visualizer designed for CS lab exams. Renders hexadecimal Stack vs Heap frames, animated SVG pointer arrows, time-travel debugging, and a live custom C sandbox.',
+      stack: ['HTML5', 'CSS3', 'JavaScript ES6+', 'SVG Vector Engine', 'GitHub Pages'],
+      highlights: [
+        'Live hexadecimal memory grid (0x1000+) with animated SVG pointer links',
+        'Time-travel step execution, timeline slider, and click-to-jump code lines',
+        'Covers 12 university C lab experiments (malloc/free, recursion stack, structs, bitwise) + custom sandbox',
+        'Zero dependencies — runs natively in any browser'
+      ]
+    },
+    {
+      name: 'college-chatbot',
+      title: 'College AI Assistant (Dual-Mode RAG)',
+      category: 'ai',
+      categoryLabel: 'AI & RAG SYSTEM',
+      language: 'Python',
+      langColor: '#3572A5',
+      repoUrl: 'https://github.com/Thushar410/college-chatbot',
+      liveUrl: null,
+      description:
+        'A dual-mode AI campus & study assistant powered by Retrieval-Augmented Generation. Combines FAISS vector indexing and SentenceTransformers embeddings with Groq LLM inference for accurate institutional answers.',
+      stack: ['Python', 'Streamlit', 'Groq LLM', 'FAISS', 'SentenceTransformers', 'NumPy'],
+      highlights: [
+        'Dual modes: College Info (RAG over campus documents) and dedicated Study Help mode',
+        'Local semantic vector index built with SentenceTransformers and faiss-cpu',
+        'Cached index loading via Streamlit @st.cache_resource for fast responses'
+      ]
+    },
+    {
+      name: 'hr-chatbot',
+      title: 'HR & Onboarding AI Assistant',
+      category: 'ai',
+      categoryLabel: 'ENTERPRISE AI & GUARDRAILS',
+      language: 'Python',
+      langColor: '#3572A5',
+      repoUrl: 'https://github.com/Thushar410/hr-chatbot',
+      liveUrl: null,
+      description:
+        'A production-minded RAG HR policy assistant grounding employee answers in company handbooks. Integrates Chroma vector persistence, local all-MiniLM-L6-v2 embeddings, OpenAI GPT-4o, and sensitive-topic escalation.',
+      stack: ['Python', 'Streamlit', 'OpenAI GPT-4o', 'LangChain', 'Chroma DB', 'all-MiniLM-L6-v2'],
+      highlights: [
+        'Chunks PDF/TXT handbooks into ~800-char overlapping embeddings stored in Chroma DB',
+        'Zero-cost local embeddings via HuggingFace all-MiniLM-L6-v2',
+        'Built-in AI safety guardrails that escalate sensitive HR topics to human teams'
+      ]
+    },
+    {
+      name: 'studymate',
+      title: 'StudyMate — Native Android Student Companion',
+      category: 'mobile',
+      categoryLabel: 'ANDROID / KOTLIN',
+      language: 'Kotlin',
+      langColor: '#A97BFF',
+      repoUrl: 'https://github.com/Thushar410/studymate',
+      liveUrl: null,
+      description:
+        'A full-featured native Android study ecosystem built with Kotlin & Jetpack Compose. Features subject tracking, rich notes, an interactive quiz engine with attempt analytics, study timer, and offline Room persistence.',
+      stack: ['Kotlin', 'Jetpack Compose', 'Material 3', 'Room DB (KSP)', 'Coroutines', 'DataStore'],
+      highlights: [
+        'Clean MVVM architecture with ViewModels, Repositories, DAOs, and Navigation Compose',
+        'Local Room Database entities for Subjects, Notes, QuizQuestions, QuizAttempts & StudySessions',
+        'Persistent DataStore dark/light preferences and real-time study progress analytics'
+      ]
+    }
+  ];
+
+  // Domain Skill Tracks
+  const DOMAIN_DATA = {
+    ai: {
+      title: 'Artificial Intelligence & RAG Engineering',
+      summary:
+        'Architecting grounded AI assistants using Retrieval-Augmented Generation, semantic vector search, prompt engineering, and safety guardrails — turning raw documents into reliable conversational intelligence.',
+      chips: ['Groq', 'OpenAI API', 'LangChain', 'FAISS', 'Chroma DB', 'SentenceTransformers'],
+      bars: [
+        { name: 'RAG Pipelines & Vector Search', pct: 88 },
+        { name: 'Python AI Prototyping (Streamlit)', pct: 90 },
+        { name: 'Prompt Engineering & Guardrails', pct: 86 }
+      ]
+    },
+    data: {
+      title: 'Big Data Analysis & Vector Indexing',
+      summary:
+        'Studying Big Data Analysis at Shree Devi College while building hands-on familiarity with document chunking, dense vector representations, structured relational storage (Room/SQLite), and fast similarity retrieval.',
+      chips: ['Big Data Concepts', 'NumPy', 'FAISS Indexing', 'Chroma DB', 'SQLite / Room', 'Data Modeling'],
+      bars: [
+        { name: 'Vector Embeddings & Similarity Search', pct: 84 },
+        { name: 'Structured Data & Schema Design', pct: 85 },
+        { name: 'Algorithmic & Quantitative Thinking (84.5% PCMB)', pct: 88 }
+      ]
+    },
+    cyber: {
+      title: 'Cyber Security & Defensive Systems',
+      summary:
+        'Pursuing Cyber Security alongside AI & Big Data in BCA — focused on application-level security, AI guardrail routing, secret hygiene (.env isolation), and understanding low-level C memory risks like dangling pointers & stack overflows.',
+      chips: ['C Memory Safety', 'AI Guardrails', 'Secret Hygiene', 'Zero-Trust Mindset', 'Web Security Basics'],
+      bars: [
+        { name: 'Memory Model & Pointer Risk Analysis', pct: 86 },
+        { name: 'AI Input Guardrails & Policy Grounding', pct: 85 },
+        { name: 'Secure App Architecture & Config Hygiene', pct: 84 }
+      ]
+    },
+    software: {
+      title: 'Interactive Web & Native Android Software',
+      summary:
+        'Zero hardware — 100% pure software craft. Shipping high-frame-rate interactive web apps in modern JavaScript/CSS/SVG and native Material 3 Android experiences in Kotlin & Jetpack Compose.',
+      chips: ['JavaScript ES6+', 'HTML5 / CSS3 / SVG', 'Kotlin', 'Jetpack Compose', 'Git & GitHub Pages'],
+      bars: [
+        { name: 'Interactive Frontend & Animations', pct: 92 },
+        { name: 'Kotlin & Jetpack Compose (MVVM)', pct: 83 },
+        { name: 'Systems & C Programming Fundamentals', pct: 87 }
+      ]
+    }
+  };
+
+  /* ------------------------------------------------------------------------
+     1. PRELOADER CURTAIN
+     ------------------------------------------------------------------------ */
+  const preloader = document.getElementById('preloader');
+  window.addEventListener('load', () => {
+    setTimeout(() => preloader?.classList.add('done'), 650);
+  });
+  setTimeout(() => preloader?.classList.add('done'), 1800);
+
+  /* ------------------------------------------------------------------------
+     2. NEURAL PARTICLE MESH CANVAS
+     ------------------------------------------------------------------------ */
+  const canvas = document.getElementById('neural-canvas');
+  const ctx = canvas?.getContext('2d');
+  let particles = [];
+  let pointer = { x: -9999, y: -9999 };
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function resizeCanvas() {
+    if (!canvas) return;
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    const count = Math.min(72, Math.max(28, Math.floor((canvas.width * canvas.height) / 22000)));
+    particles = Array.from({ length: count }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: (Math.random() - 0.5) * 0.45,
+      r: Math.random() * 1.8 + 1
+    }));
+  }
+
+  function renderCanvas() {
+    if (!ctx || !canvas) return;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const isLight = document.documentElement.getAttribute('data-theme') === 'light';
+    const nodeColor = isLight ? 'rgba(8, 145, 178, 0.55)' : 'rgba(34, 211, 238, 0.65)';
+    const lineRGB = isLight ? '79, 70, 229' : '56, 189, 248';
+
+    for (let i = 0; i < particles.length; i++) {
+      const p = particles[i];
+      p.x += p.vx;
+      p.y += p.vy;
+
+      if (p.x < 0 || p.x > canvas.width) p.vx *= -1;
+      if (p.y < 0 || p.y > canvas.height) p.vy *= -1;
+
+      // Subtle pointer attraction
+      const dxm = pointer.x - p.x;
+      const dym = pointer.y - p.y;
+      const distM = Math.hypot(dxm, dym);
+      if (distM < 150 && distM > 1) {
+        p.x += (dxm / distM) * 0.45;
+        p.y += (dym / distM) * 0.45;
+      }
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = nodeColor;
+      ctx.fill();
+
+      for (let j = i + 1; j < particles.length; j++) {
+        const q = particles[j];
+        const dist = Math.hypot(p.x - q.x, p.y - q.y);
+        if (dist < 135) {
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(q.x, q.y);
+          ctx.strokeStyle = `rgba(${lineRGB}, ${(1 - dist / 135) * 0.22})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
+      }
+    }
+
+    if (!prefersReducedMotion) {
+      requestAnimationFrame(renderCanvas);
+    }
+  }
+
+  resizeCanvas();
+  window.addEventListener('resize', resizeCanvas);
+  if (!prefersReducedMotion) {
+    requestAnimationFrame(renderCanvas);
+  } else {
+    renderCanvas();
+  }
+
+  /* ------------------------------------------------------------------------
+     3. CUSTOM CURSOR, SPOTLIGHT TRACKING & 3D TILT
+     ------------------------------------------------------------------------ */
+  const cursorRing = document.getElementById('cursor-ring');
+  const cursorDot = document.getElementById('cursor-dot');
+  let ringX = 0;
+  let ringY = 0;
+
+  if (window.matchMedia('(pointer: fine)').matches && !prefersReducedMotion) {
+    window.addEventListener('mousemove', (e) => {
+      document.body.classList.add('has-pointer');
+      pointer.x = e.clientX;
+      pointer.y = e.clientY;
+      if (cursorDot) {
+        cursorDot.style.left = `${e.clientX}px`;
+        cursorDot.style.top = `${e.clientY}px`;
+      }
+    });
+
+    (function animateRing() {
+      ringX += (pointer.x - ringX) * 0.18;
+      ringY += (pointer.y - ringY) * 0.18;
+      if (cursorRing) {
+        cursorRing.style.left = `${ringX}px`;
+        cursorRing.style.top = `${ringY}px`;
+      }
+      requestAnimationFrame(animateRing);
+    })();
+
+    document.addEventListener('mouseover', (e) => {
+      if (e.target.closest('a, button, label, input, textarea, .project-card')) {
+        document.body.classList.add('cursor-hover');
+      } else {
+        document.body.classList.remove('cursor-hover');
+      }
+    });
+  }
+
+  // Card Radial Spotlight
+  document.addEventListener('mousemove', (e) => {
+    const card = e.target.closest('.spotlight-card');
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty('--mouse-x', `${e.clientX - rect.left}px`);
+    card.style.setProperty('--mouse-y', `${e.clientY - rect.top}px`);
+  });
+
+  // 3D Tilt on Portrait & Project Cards
+  function bindTiltCards() {
+    if (prefersReducedMotion) return;
+    document.querySelectorAll('.tilt-card').forEach((card) => {
+      if (card.dataset.tiltBound) return;
+      card.dataset.tiltBound = 'true';
+      const max = Number(card.dataset.tiltMax || 7);
+
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const px = (e.clientX - rect.left) / rect.width - 0.5;
+        const py = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(900px) rotateX(${(-py * max).toFixed(2)}deg) rotateY(${(px * max).toFixed(2)}deg) translateY(-4px)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+  bindTiltCards();
+
+  /* ------------------------------------------------------------------------
+     4. ROLE SCRAMBLE TEXT ANIMATION
+     ------------------------------------------------------------------------ */
+  const roles = [
+    'AI & RAG Architectures',
+    'Big Data Analytics Pipelines',
+    'Cyber Security & Guardrails',
+    'Interactive Software Systems',
+    'Pure Software · Zero Hardware'
+  ];
+  const roleEl = document.getElementById('role-scramble');
+  const chars = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*';
+  let roleIndex = 0;
+
+  function scrambleTo(target) {
+    if (!roleEl) return;
+    let iter = 0;
+    const interval = setInterval(() => {
+      roleEl.textContent = target
+        .split('')
+        .map((ch, idx) => {
+          if (ch === ' ') return ' ';
+          if (idx < iter) return target[idx];
+          return chars[Math.floor(Math.random() * chars.length)];
+        })
+        .join('');
+      iter += 0.65;
+      if (iter >= target.length) {
+        roleEl.textContent = target;
+        clearInterval(interval);
+      }
+    }, 28);
+  }
+
+  if (!prefersReducedMotion) {
+    setInterval(() => {
+      roleIndex = (roleIndex + 1) % roles.length;
+      scrambleTo(roles[roleIndex]);
+    }, 3200);
+  }
+
+  /* ------------------------------------------------------------------------
+     5. SCROLL PROGRESS, TIMELINE BEAM, NAV INDICATOR & REVEALS
+     ------------------------------------------------------------------------ */
+  const scrollProgress = document.getElementById('scroll-progress');
+  const timelineBeam = document.getElementById('timeline-beam');
+  const timelineEl = document.querySelector('.timeline');
+  const navLinks = Array.from(document.querySelectorAll('.nav-link'));
+  const navIndicator = document.getElementById('nav-indicator');
+
+  function moveNavIndicator(link) {
+    if (!navIndicator || !link) return;
+    navIndicator.style.opacity = '1';
+    navIndicator.style.width = `${link.offsetWidth}px`;
+    navIndicator.style.transform = `translateX(${link.offsetLeft}px)`;
+  }
+
+  function onScroll() {
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = docHeight > 0 ? (window.scrollY / docHeight) * 100 : 0;
+    if (scrollProgress) scrollProgress.style.width = `${progress}%`;
+
+    // Timeline scroll beam
+    if (timelineEl && timelineBeam) {
+      const rect = timelineEl.getBoundingClientRect();
+      const viewMid = window.innerHeight * 0.65;
+      const pct = Math.min(100, Math.max(0, ((viewMid - rect.top) / rect.height) * 100));
+      timelineBeam.style.height = `${pct}%`;
+    }
+
+    // Active section highlight
+    let current = '';
+    document.querySelectorAll('main section[id]').forEach((sec) => {
+      if (window.scrollY >= sec.offsetTop - 220) {
+        current = sec.id;
+      }
+    });
+    navLinks.forEach((lnk) => {
+      const active = lnk.dataset.section === current;
+      lnk.classList.toggle('active', active);
+      if (active) moveNavIndicator(lnk);
+    });
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+
+  // IntersectionObserver for smooth scroll reveals + numeric counters
+  const revealObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('revealed');
+        entry.target.querySelectorAll('[data-count]').forEach(animateCounter);
+        revealObserver.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.06 }
+  );
+
+  // Immediately reveal all hero items on load so stacked/tablet viewports never hide the portrait
+  document.querySelectorAll('#hero .reveal-up, #hero .reveal-scale').forEach((el) => {
+    el.classList.add('revealed');
+    el.querySelectorAll('[data-count]').forEach(animateCounter);
+  });
+
+  document.querySelectorAll('.reveal-up, .reveal-scale').forEach((el) => {
+    if (!el.classList.contains('revealed')) revealObserver.observe(el);
+  });
+
+  function animateCounter(el) {
+    if (el.dataset.counted) return;
+    el.dataset.counted = 'true';
+    const target = parseFloat(el.dataset.count);
+    const decimals = Number(el.dataset.decimals || 0);
+    const suffix = el.dataset.suffix || '';
+    const start = performance.now();
+    const duration = 1100;
+
+    function tick(now) {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = `${(target * eased).toFixed(decimals)}${suffix}`;
+      if (t < 1) requestAnimationFrame(tick);
+      else el.textContent = `${target.toFixed(decimals)}${suffix}`;
+    }
+    requestAnimationFrame(tick);
+  }
+
+  /* ------------------------------------------------------------------------
+     6. THEME TOGGLE, MOBILE DRAWER & PHOTO PREVIEWER
+     ------------------------------------------------------------------------ */
+  const savedTheme = localStorage.getItem('thushar-theme');
+  if (savedTheme) document.documentElement.setAttribute('data-theme', savedTheme);
+
+  document.getElementById('theme-toggle')?.addEventListener('click', () => {
+    const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    localStorage.setItem('thushar-theme', next);
+    showToast(`Theme switched to ${next.toUpperCase()} mode`);
+  });
+
+  const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+  const mobileDrawer = document.getElementById('mobile-drawer');
+  mobileMenuBtn?.addEventListener('click', () => {
+    const open = mobileDrawer.classList.toggle('open');
+    mobileMenuBtn.setAttribute('aria-expanded', String(open));
+  });
+  document.querySelectorAll('.mobile-link').forEach((lnk) =>
+    lnk.addEventListener('click', () => mobileDrawer?.classList.remove('open'))
+  );
+
+  // Local photo previewer so user can test their photo instantly
+  const photoInput = document.getElementById('photo-input');
+  const profilePhoto = document.getElementById('profile-photo');
+  photoInput?.addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file || !profilePhoto) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      profilePhoto.src = reader.result;
+      showToast('Photo preview loaded! Save as assets/profile.jpg to commit.');
+    };
+    reader.readAsDataURL(file);
+  });
+
+  /* ------------------------------------------------------------------------
+     7. INTERACTIVE TERMINAL
+     ------------------------------------------------------------------------ */
+  const termOut = document.getElementById('terminal-output');
+  const termForm = document.getElementById('terminal-form');
+  const termInput = document.getElementById('terminal-input');
+
+  const TERM_COMMANDS = {
+    help: 'Available commands: whoami, education, projects, stack, why-software, contact, clear',
+    whoami: 'Thushar — 1st Year BCA (AI, Big Data Analysis & Cyber Security) at Shree Devi College of Information Science, Mangalore.',
+    education:
+      '• Now: BCA (AI, Big Data, Cyber Security) @ Shree Devi College, Mangalore | • 11-12: MSCHSS Neerchal (84.5% PCMB) | • 1-10: GHS Soormabail (All Subjects A+ in SSLC)',
+    projects:
+      'GitHub Repos: [1] c-visualizer (JS/SVG)  [2] college-chatbot (Python/FAISS)  [3] hr-chatbot (GPT-4o/Chroma)  [4] studymate (Kotlin/Compose)',
+    stack:
+      'AI/RAG: Python, LangChain, FAISS, Chroma, Groq, OpenAI | Web: JS ES6+, HTML5, CSS3, SVG | Mobile: Kotlin, Jetpack Compose, Room DB | Focus: Cyber Security & Big Data',
+    'why-software':
+      '100% obsessed with software, intelligent models, data pipelines & security — zero hardware.',
+    contact: `Email: ${EMAIL_ADDRESS} | GitHub: https://github.com/${GITHUB_USERNAME}`
+  };
+
+  function runTermCommand(raw) {
+    const cmd = raw.trim().toLowerCase();
+    if (!cmd || !termOut) return;
+    if (cmd === 'clear') {
+      termOut.innerHTML = '';
+      return;
+    }
+    const line = document.createElement('div');
+    line.className = 't-line';
+    line.innerHTML = `<span class="t-prompt">$</span> ${escapeHtml(cmd)}`;
+
+    const out = document.createElement('div');
+    out.className = 't-out accent-cyan';
+    out.textContent = TERM_COMMANDS[cmd] || `Command not found: "${cmd}". Try "help".`;
+
+    termOut.append(line, out);
+    termOut.scrollTop = termOut.scrollHeight;
+  }
+
+  termForm?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    runTermCommand(termInput.value);
+    termInput.value = '';
+  });
+
+  document.querySelectorAll('.t-chip').forEach((btn) =>
+    btn.addEventListener('click', () => runTermCommand(btn.dataset.cmd))
+  );
+
+  /* ------------------------------------------------------------------------
+     8. INTERACTIVE DOMAIN TRACKS
+     ------------------------------------------------------------------------ */
+  const domainPanel = document.getElementById('domain-panel');
+  const domainTabs = document.querySelectorAll('.domain-tab');
+
+  function renderDomain(key) {
+    const d = DOMAIN_DATA[key];
+    if (!d || !domainPanel) return;
+    domainPanel.style.animation = 'none';
+    void domainPanel.offsetWidth;
+    domainPanel.style.animation = '';
+
+    domainPanel.innerHTML = `
+      <div>
+        <h4 style="font-size:1.28rem; margin-bottom:10px;">${escapeHtml(d.title)}</h4>
+        <p style="color:var(--text-muted); margin-bottom:16px;">${escapeHtml(d.summary)}</p>
+        <div class="pill-row">
+          ${d.chips.map((c) => `<span class="tech-pill">${escapeHtml(c)}</span>`).join('')}
+        </div>
+      </div>
+      <div class="skill-bars">
+        ${d.bars
+          .map(
+            (b) => `
+          <div class="skill-bar-row">
+            <div class="skill-bar-label">
+              <span>${escapeHtml(b.name)}</span>
+              <span class="font-mono" style="color:var(--cyan)">${b.pct}%</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-fill" style="width:${b.pct}%"></div>
+            </div>
+          </div>`
+          )
+          .join('')}
+      </div>
+    `;
+  }
+
+  domainTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      domainTabs.forEach((t) => {
+        t.classList.remove('active');
+        t.setAttribute('aria-selected', 'false');
+      });
+      tab.classList.add('active');
+      tab.setAttribute('aria-selected', 'true');
+      renderDomain(tab.dataset.domain);
+    });
+  });
+  renderDomain('ai');
+
+  /* ------------------------------------------------------------------------
+     9. GITHUB PROJECTS RENDERING + LIVE GITHUB API SYNC
+     ------------------------------------------------------------------------ */
+  const projectsGrid = document.getElementById('projects-grid');
+  let allProjects = [...VERIFIED_PROJECTS];
+  let activeFilter = 'all';
+
+  function renderProjects(filter = 'all') {
+    if (!projectsGrid) return;
+    activeFilter = filter;
+    const filtered =
+      filter === 'all' ? allProjects : allProjects.filter((p) => p.category === filter);
+
+    projectsGrid.innerHTML = filtered
+      .map(
+        (proj, i) => `
+      <article class="project-card glass spotlight-card tilt-card" data-tilt-max="6" style="animation-delay:${i * 0.07}s">
+        <div>
+          <div class="project-top">
+            <span class="project-lang font-mono">
+              <span class="lang-dot" style="background:${proj.langColor}"></span>
+              ${escapeHtml(proj.language)}
+            </span>
+            <span class="project-category font-mono">${escapeHtml(proj.categoryLabel)}</span>
+          </div>
+
+          <a href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer" class="project-title-link">
+            <span>${escapeHtml(proj.title)}</span>
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+          </a>
+
+          <p class="project-desc">${escapeHtml(proj.description)}</p>
+
+          <div class="pill-row">
+            ${proj.stack.map((s) => `<span class="tech-pill">${escapeHtml(s)}</span>`).join('')}
+          </div>
+        </div>
+
+        <div class="project-actions">
+          <div class="project-links">
+            <a href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer" class="proj-link">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
+              <span>GitHub Repo ↗</span>
+            </a>
+            ${
+              proj.liveUrl
+                ? `<a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" class="proj-link live">Live Demo ↗</a>`
+                : ''
+            }
+          </div>
+          <button type="button" class="proj-inspect-btn font-mono" data-project="${escapeHtml(proj.name)}">
+            Inspect ↗
+          </button>
+        </div>
+      </article>`
+      )
+      .join('');
+
+    bindTiltCards();
+    document.querySelectorAll('.proj-inspect-btn').forEach((btn) =>
+      btn.addEventListener('click', () => openProjectModal(btn.dataset.project))
+    );
+  }
+
+  document.querySelectorAll('.filter-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderProjects(btn.dataset.filter);
+    });
+  });
+
+  renderProjects('all');
+
+  // Project Inspector Modal
+  const projectModal = document.getElementById('project-modal');
+  const modalContent = document.getElementById('modal-content');
+
+  function openProjectModal(repoName) {
+    const proj = allProjects.find((p) => p.name === repoName);
+    if (!proj || !projectModal || !modalContent) return;
+
+    modalContent.innerHTML = `
+      <span class="section-kicker font-mono">${escapeHtml(proj.categoryLabel)}</span>
+      <h2 style="font-size:1.65rem; margin-bottom:10px;">${escapeHtml(proj.title)}</h2>
+      <p style="color:var(--text-muted); margin-bottom:18px;">${escapeHtml(proj.description)}</p>
+      <h4 class="font-mono" style="font-size:0.82rem; color:var(--cyan); margin-bottom:10px;">ARCHITECTURE HIGHLIGHTS</h4>
+      <ul style="padding-left:20px; color:var(--text-muted); display:flex; flex-direction:column; gap:8px; margin-bottom:20px;">
+        ${proj.highlights.map((h) => `<li>${escapeHtml(h)}</li>`).join('')}
+      </ul>
+      <div class="pill-row" style="margin-bottom:22px;">
+        ${proj.stack.map((s) => `<span class="tech-pill">${escapeHtml(s)}</span>`).join('')}
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:12px;">
+        <a href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Open GitHub Repository ↗</a>
+        ${
+          proj.liveUrl
+            ? `<a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">Launch Live Web App ↗</a>`
+            : ''
+        }
+      </div>
+    `;
+    projectModal.classList.add('open');
+    projectModal.setAttribute('aria-hidden', 'false');
+  }
+
+  document.getElementById('modal-close')?.addEventListener('click', () => closeModals());
+  projectModal?.addEventListener('click', (e) => {
+    if (e.target === projectModal) closeModals();
+  });
+
+  // Live GitHub API Sync (Repositories + Public Events)
+  async function syncGitHubLive() {
+    const syncBadge = document.getElementById('github-sync-status');
+    const feedEl = document.getElementById('github-activity-feed');
+
+    try {
+      const [reposRes, eventsRes] = await Promise.all([
+        fetch(`https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=20`),
+        fetch(`https://api.github.com/users/${GITHUB_USERNAME}/events/public?per_page=8`)
+      ]);
+
+      if (reposRes.ok) {
+        const repos = await reposRes.json();
+        const existingNames = new Set(allProjects.map((p) => p.name.toLowerCase()));
+
+        // Auto-include any newly pushed public repos on GitHub (excluding portfolio itself)
+        repos.forEach((r) => {
+          const lname = r.name.toLowerCase();
+          if (lname !== 'portfolio' && !existingNames.has(lname)) {
+            allProjects.push({
+              name: r.name,
+              title: r.name,
+              category: r.language === 'Kotlin' ? 'mobile' : r.language === 'Python' ? 'ai' : 'web',
+              categoryLabel: 'LIVE GITHUB REPO',
+              language: r.language || 'Software',
+              langColor: '#22d3ee',
+              repoUrl: r.html_url,
+              liveUrl: r.homepage || null,
+              description: r.description || 'Live repository synced directly from GitHub.',
+              stack: [r.language || 'Code', 'GitHub'],
+              highlights: [`Synced automatically from github.com/${GITHUB_USERNAME}/${r.name}`]
+            });
+          }
+        });
+        renderProjects(activeFilter);
+        if (syncBadge) {
+          syncBadge.innerHTML = `<span class="live-dot"></span><span>GitHub Live · ${repos.length} Public Repos</span>`;
+        }
+      }
+
+      if (eventsRes.ok && feedEl) {
+        const events = await eventsRes.json();
+        if (Array.isArray(events) && events.length > 0) {
+          feedEl.innerHTML = events
+            .slice(0, 5)
+            .map((ev) => {
+              const date = new Date(ev.created_at).toLocaleDateString(undefined, {
+                month: 'short',
+                day: 'numeric',
+                year: 'numeric'
+              });
+              const action = ev.type.replace('Event', '');
+              return `
+              <a href="https://github.com/${escapeHtml(ev.repo?.name || GITHUB_USERNAME)}" target="_blank" rel="noopener noreferrer" class="activity-item">
+                <div><strong>${escapeHtml(action)}</strong> → <span class="activity-repo">${escapeHtml(ev.repo?.name || '')}</span></div>
+                <div class="activity-time">${escapeHtml(date)}</div>
+              </a>`;
+            })
+            .join('');
+          return;
+        }
+      }
+      renderFallbackActivity(feedEl);
+    } catch {
+      if (syncBadge) {
+        syncBadge.innerHTML = `<span class="live-dot"></span><span>GitHub Catalog · 4 Featured Repos</span>`;
+      }
+      renderFallbackActivity(feedEl);
+    }
+  }
+
+  function renderFallbackActivity(feedEl) {
+    if (!feedEl) return;
+    feedEl.innerHTML = VERIFIED_PROJECTS.map(
+      (p) => `
+      <a href="${p.repoUrl}" target="_blank" rel="noopener noreferrer" class="activity-item">
+        <div><strong>Repository</strong> → <span class="activity-repo">${GITHUB_USERNAME}/${escapeHtml(p.name)}</span></div>
+        <div class="activity-time">${escapeHtml(p.language)} · Click to inspect on GitHub ↗</div>
+      </a>`
+    ).join('');
+  }
+
+  syncGitHubLive();
+
+  /* ------------------------------------------------------------------------
+     10. COMMAND PALETTE (CTRL+K / CMD+K)
+     ------------------------------------------------------------------------ */
+  const cmdPalette = document.getElementById('cmd-palette');
+  const cmdInput = document.getElementById('cmd-input');
+  const cmdResults = document.getElementById('cmd-results');
+
+  const COMMANDS = [
+    { label: 'Jump to About & Terminal', meta: '#about', run: () => location.hash = '#about' },
+    { label: 'Jump to Education (SSLC · PCMB · BCA)', meta: '#education', run: () => location.hash = '#education' },
+    { label: 'Jump to GitHub Projects', meta: '#projects', run: () => location.hash = '#projects' },
+    { label: 'Jump to Latest Tech Radar', meta: '#updates', run: () => location.hash = '#updates' },
+    { label: 'Open GitHub: c-visualizer', meta: 'REPO ↗', run: () => window.open('https://github.com/Thushar410/c-visualizer', '_blank') },
+    { label: 'Open Live Demo: C-Viz Web', meta: 'LIVE ↗', run: () => window.open('https://thushar410.github.io/c-visualizer/', '_blank') },
+    { label: 'Open GitHub: college-chatbot', meta: 'REPO ↗', run: () => window.open('https://github.com/Thushar410/college-chatbot', '_blank') },
+    { label: 'Open GitHub: hr-chatbot', meta: 'REPO ↗', run: () => window.open('https://github.com/Thushar410/hr-chatbot', '_blank') },
+    { label: 'Open GitHub: studymate', meta: 'REPO ↗', run: () => window.open('https://github.com/Thushar410/studymate', '_blank') },
+    { label: `Copy Email (${EMAIL_ADDRESS})`, meta: 'ACTION', run: () => copyEmail() },
+    { label: 'Toggle Dark / Light Theme', meta: 'THEME', run: () => document.getElementById('theme-toggle')?.click() }
+  ];
+
+  function renderCmdList(query = '') {
+    if (!cmdResults) return;
+    const q = query.toLowerCase();
+    const list = COMMANDS.filter((c) => c.label.toLowerCase().includes(q) || c.meta.toLowerCase().includes(q));
+    cmdResults.innerHTML = list
+      .map(
+        (c, idx) => `
+      <button type="button" class="cmd-item ${idx === 0 ? 'selected' : ''}" data-idx="${idx}">
+        <span>${escapeHtml(c.label)}</span>
+        <span class="cmd-meta">${escapeHtml(c.meta)}</span>
+      </button>`
+      )
+      .join('');
+
+    cmdResults.querySelectorAll('.cmd-item').forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        list[idx].run();
+        closeModals();
+      });
+    });
+  }
+
+  function openCmdPalette() {
+    if (!cmdPalette) return;
+    cmdPalette.classList.add('open');
+    cmdPalette.setAttribute('aria-hidden', 'false');
+    renderCmdList('');
+    setTimeout(() => cmdInput?.focus(), 60);
+  }
+
+  function closeModals() {
+    projectModal?.classList.remove('open');
+    projectModal?.setAttribute('aria-hidden', 'true');
+    cmdPalette?.classList.remove('open');
+    cmdPalette?.setAttribute('aria-hidden', 'true');
+  }
+
+  document.getElementById('cmd-trigger')?.addEventListener('click', openCmdPalette);
+  cmdPalette?.addEventListener('click', (e) => {
+    if (e.target === cmdPalette) closeModals();
+  });
+  cmdInput?.addEventListener('input', (e) => renderCmdList(e.target.value));
+
+  window.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (cmdPalette?.classList.contains('open')) closeModals();
+      else openCmdPalette();
+    } else if (e.key === 'Escape') {
+      closeModals();
+    }
+  });
+
+  /* ------------------------------------------------------------------------
+     11. CONTACT COPY & FORM HANDLER
+     ------------------------------------------------------------------------ */
+  function copyEmail() {
+    navigator.clipboard?.writeText(EMAIL_ADDRESS).then(
+      () => showToast(`Copied ${EMAIL_ADDRESS}`),
+      () => showToast(EMAIL_ADDRESS)
+    );
+  }
+
+  document.getElementById('copy-email-btn')?.addEventListener('click', copyEmail);
+
+  document.getElementById('contact-form')?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = document.getElementById('sender-name').value.trim();
+    const email = document.getElementById('sender-email').value.trim();
+    const msg = document.getElementById('sender-msg').value.trim();
+    const subject = encodeURIComponent(`Portfolio Inquiry from ${name}`);
+    const body = encodeURIComponent(`From: ${name} (${email})\n\n${msg}`);
+    window.location.href = `mailto:${EMAIL_ADDRESS}?subject=${subject}&body=${body}`;
+    showToast('Opening mail client to send your message...');
+  });
+
+  /* ------------------------------------------------------------------------
+     HELPERS
+     ------------------------------------------------------------------------ */
+  let toastTimer;
+  function showToast(message) {
+    const toast = document.getElementById('toast');
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+  }
+
+  function escapeHtml(str) {
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+})();
