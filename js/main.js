@@ -135,13 +135,17 @@
       langColor: '#A97BFF',
       repoUrl: null,
       liveUrl: null,
+      apkUrl: 'downloads/Net_Pulse_1.apk',
+      apkName: 'Net_Pulse_1.apk',
+      apkSize: '15.6 MB',
       description:
-        'A native Android network diagnostics & optimization utility measuring true 4G LTE RSNR, 5G NR SINR, and Wi-Fi SNR in dB with a walking sweet-spot radar, Geiger-counter audio feedback, and Crowd Turbo Shield congestion tools.',
-      stack: ['Kotlin 2.0', 'Jetpack Compose', 'Material 3', 'OkHttp 4.12', 'TelephonyManager', 'StateFlow'],
+        'A native Android network diagnostics & optimization utility measuring true 4G LTE RSNR, 5G NR SINR, and Wi-Fi SNR in dB with a walking sweet-spot radar, Geiger-counter audio feedback, and Crowd Turbo Shield congestion tools. Available as a direct Android APK download (Net_Pulse_1.apk · 15.6 MB).',
+      stack: ['Kotlin 2.0', 'Jetpack Compose', 'Material 3', 'OkHttp 4.12', 'Android APK'],
       highlights: [
         'Real-time 1 Hz SNR Walking Radar with haptic & Geiger-counter audio alerts',
         'Multi-stream throughput & Ping/Jitter speed test with Data Saver Lite mode',
-        'Wi-Fi 2.4/5 GHz band advisor and 1-tap DNS preset diagnostics'
+        'Wi-Fi 2.4/5 GHz band advisor and 1-tap DNS preset diagnostics',
+        'Direct Android APK installer included (Net_Pulse_1.apk · 15.6 MB) — 1-click download'
       ]
     },
     {
@@ -155,12 +159,12 @@
       repoUrl: null,
       liveUrl: null,
       description:
-        'A 60 FPS Chrome-Dino-inspired 2D endless runner game engineered in Kotlin for Android, complete with custom runner sprite and jump sound customization pipelines and compiled release/debug APK output.',
+        'A 60 FPS Chrome-Dino-inspired 2D endless runner game engineered in Kotlin for Android, complete with custom runner sprite and jump sound customization pipelines.',
       stack: ['Kotlin', 'Android Studio', '2D Game Loop', 'Custom Drawables & SFX', 'Gradle KTS'],
       highlights: [
         'Smooth 60 FPS obstacle spawning, collision physics, and responsive touch jumping',
         'Supports custom character sprite sheets and custom WAV/MP3 jump sound effects',
-        'Built and packaged into an installable DinoRunner.apk'
+        'Modular Kotlin & Gradle KTS Android project architecture'
       ]
     },
     {
@@ -173,13 +177,17 @@
       langColor: '#A97BFF',
       repoUrl: null,
       liveUrl: null,
+      apkUrl: 'downloads/ultra_ludo.apk',
+      apkName: 'ultra_ludo.apk',
+      apkSize: '16.6 MB',
       description:
-        'A native Jetpack Compose Ludo board game built in Kotlin with an autonomous LudoBotAI opponent, smooth token path animations, haptic feedback controller, and Python-generated custom sound effects.',
-      stack: ['Kotlin', 'Jetpack Compose', 'LudoBotAI', 'Custom Canvas Board', 'Python SFX Generator'],
+        'A native Jetpack Compose Ludo board game built in Kotlin with an autonomous LudoBotAI opponent, smooth token path animations, haptic feedback controller, and Python-generated custom sound effects. Available as a direct Android APK download (ultra_ludo.apk · 16.6 MB).',
+      stack: ['Kotlin', 'Jetpack Compose', 'LudoBotAI', 'Custom Canvas Board', 'Android APK'],
       highlights: [
         'Dedicated LudoGameEngine, BoardPath, LudoRules, and TokenAnimator architecture',
         'Smart AI bot decision logic alongside multi-player selection modal',
-        'Custom synthesized audio assets built via generate_sfx.py'
+        'Custom synthesized audio assets built via generate_sfx.py',
+        'Direct Android APK installer included (ultra_ludo.apk · 16.6 MB) — 1-click download'
       ]
     },
     {
@@ -861,6 +869,14 @@
           <div class="project-links">
             ${primaryAction}
             ${
+              proj.apkUrl
+                ? `<a href="${proj.apkUrl}" download="${escapeHtml(proj.apkName)}" class="proj-link apk-download" data-apk="${escapeHtml(proj.apkName)}">
+                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                     <span>Download APK (${escapeHtml(proj.apkSize)})</span>
+                   </a>`
+                : ''
+            }
+            ${
               proj.liveUrl
                 ? `<a href="${proj.liveUrl}" target="_blank" rel="noopener noreferrer" class="proj-link live">Live Demo ↗</a>`
                 : ''
@@ -916,6 +932,9 @@
     bindTiltCards();
     document.querySelectorAll('.proj-inspect-btn, .proj-inspect-title').forEach((btn) =>
       btn.addEventListener('click', () => openProjectModal(btn.dataset.project, btn.closest('.project-card')))
+    );
+    document.querySelectorAll('.apk-download[data-apk]').forEach((lnk) =>
+      lnk.addEventListener('click', () => showToast(`Downloading ${lnk.dataset.apk}...`))
     );
   }
 
@@ -981,9 +1000,19 @@
       </div>
       <div style="display:flex; flex-wrap:wrap; gap:12px;">
         ${
+          proj.apkUrl
+            ? `<a href="${proj.apkUrl}" download="${escapeHtml(proj.apkName)}" class="btn btn-volt apk-download" data-apk="${escapeHtml(proj.apkName)}">
+                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                 <span>Download APK (${escapeHtml(proj.apkName)} · ${escapeHtml(proj.apkSize)})</span>
+               </a>`
+            : ''
+        }
+        ${
           proj.repoUrl
             ? `<a href="${proj.repoUrl}" target="_blank" rel="noopener noreferrer" class="btn btn-volt">Open GitHub Repository ↗</a>`
-            : `<span class="proj-badge-local font-mono">Local Workstation Build (Ready for GitHub Upload)</span>`
+            : !proj.apkUrl
+              ? `<span class="proj-badge-local font-mono">Local Workstation Build (Ready for GitHub Upload)</span>`
+              : ''
         }
         ${
           proj.liveUrl
@@ -994,6 +1023,9 @@
     `;
     projectModal.classList.add('open');
     projectModal.setAttribute('aria-hidden', 'false');
+    modalContent.querySelectorAll('.apk-download[data-apk]').forEach((lnk) =>
+      lnk.addEventListener('click', () => showToast(`Downloading ${lnk.dataset.apk}...`))
+    );
   }
 
   document.getElementById('modal-close')?.addEventListener('click', () => closeModals());
@@ -1114,6 +1146,8 @@
     { label: 'Inspect: RDX_Assistant (Offline AI)', meta: 'LOCAL', run: () => { location.hash = '#projects'; openProjectModal('RDX_Assistant'); } },
     { label: 'Inspect: claude-assistant (FastAPI + Gemini)', meta: 'LOCAL', run: () => { location.hash = '#projects'; openProjectModal('claude-assistant'); } },
     { label: 'Inspect: NetPulseApp (SNR Radar)', meta: 'LOCAL', run: () => { location.hash = '#projects'; openProjectModal('NetPulseApp'); } },
+    { label: 'Download APK: NetPulse SNR (15.6 MB)', meta: 'APK ⬇', run: () => { const a = document.createElement('a'); a.href = 'downloads/Net_Pulse_1.apk'; a.download = 'Net_Pulse_1.apk'; a.click(); showToast('Downloading Net_Pulse_1.apk...'); } },
+    { label: 'Download APK: UltraLudo (16.6 MB)', meta: 'APK ⬇', run: () => { const a = document.createElement('a'); a.href = 'downloads/ultra_ludo.apk'; a.download = 'ultra_ludo.apk'; a.click(); showToast('Downloading ultra_ludo.apk...'); } },
     { label: 'Inspect: DinoRunner & UltraLudo', meta: 'LOCAL', run: () => { location.hash = '#projects'; openProjectModal('DinoRunner'); } },
     { label: `Copy Email (${EMAIL_ADDRESS})`, meta: 'ACTION', run: () => copyEmail() },
     { label: 'Toggle Dark / Light Theme', meta: 'THEME', run: () => document.getElementById('theme-toggle')?.click() }

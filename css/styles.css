@@ -1428,6 +1428,18 @@ html[data-theme="light"] .project-title-link:hover { color: var(--coral); }
   color: #ffffff;
 }
 
+.proj-link.apk-download {
+  background: var(--volt);
+  color: var(--ink-on-volt);
+  border: 1px solid rgba(212, 255, 0, 0.5);
+  box-shadow: 0 8px 22px -10px rgba(212, 255, 0, 0.5);
+}
+
+.proj-link.apk-download:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 26px -8px rgba(212, 255, 0, 0.65);
+}
+
 .proj-badge-local {
   display: inline-flex;
   align-items: center;
