@@ -191,6 +191,30 @@
       ]
     },
     {
+      name: 'VoiceStickerMaker',
+      title: 'Voice Sticker Maker — WhatsApp Sound Sticker Studio',
+      category: 'mobile',
+      source: 'local',
+      isPrivateRepo: true,
+      categoryLabel: 'ANDROID MEDIA3 & WHATSAPP STUDIO',
+      language: 'Kotlin',
+      langColor: '#A97BFF',
+      repoUrl: null,
+      liveUrl: null,
+      apkUrl: 'downloads/voice_sticker_maker.apk',
+      apkName: 'voice_sticker_maker.apk',
+      apkSize: '18.5 MB',
+      description:
+        'A 100% offline Android studio built with Kotlin, Jetpack Compose, and Jetpack Media3 Transformer to create WhatsApp Sound & Voice Stickers. Combine images with MP3 audio, trim videos while preserving their original sound, or replace video audio with custom MP3 clips — auto-saved to Gallery and available as a direct Android APK download (voice_sticker_maker.apk · 18.5 MB).',
+      stack: ['Kotlin 2.0', 'Jetpack Compose', 'Material 3', 'Jetpack Media3', 'Android APK'],
+      highlights: [
+        'Image + MP3 mode: pairs photos or stickers with trimmed 5s MP3 voice clips in 720x720 MP4 format',
+        'Video Sound mode: trims MP4/MOV/MKV/WebM videos up to 5s while preserving original video audio',
+        'Video + MP3 mode: mutes original video audio, mixes custom MP3 voice, and loops short clips automatically',
+        'Direct Android APK installer included (voice_sticker_maker.apk · 18.5 MB) — 1-click download'
+      ]
+    },
+    {
       name: 'indian-constitution-digital-notes',
       title: 'Indian Constitution Digital Notes & Multilingual Builder',
       category: 'web',
@@ -728,7 +752,7 @@
     education:
       '• Now: BCA (AI, Big Data, Cyber Security) @ Shree Devi College, Mangalore | • 11-12: MSCHSS Neerchal (84.5% PCMB) | • 1-10: GHS Soormabail (All Subjects A+ in SSLC)',
     projects:
-      'GitHub: c-visualizer, college-chatbot, hr-chatbot, studymate | Local Builds: RDX_Assistant, claude-assistant, NetPulseApp, DinoRunner, UltraLudo, indian-constitution-digital-notes',
+      'GitHub: c-visualizer, college-chatbot, hr-chatbot, studymate, NetPulseApp, DinoRunner, UltraLudo | Private & Local: VoiceStickerMaker, RDX_Assistant, claude-assistant, indian-constitution-digital-notes',
     stack:
       'AI/RAG: Python, LangChain, FAISS, Chroma, Groq, OpenAI | Web: JS ES6+, HTML5, CSS3, SVG | Mobile: Kotlin, Jetpack Compose, Room DB | Focus: Cyber Security & Big Data',
     'why-software':
@@ -841,7 +865,7 @@
            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0 0 24 12c0-6.63-5.37-12-12-12z"/></svg>
            <span>GitHub Repo ↗</span>
          </a>`
-      : `<span class="proj-badge-local font-mono">LOCAL WORKSTATION BUILD</span>`;
+      : `<span class="proj-badge-local font-mono">${proj.isPrivateRepo ? 'PRIVATE GITHUB REPO' : 'LOCAL WORKSTATION BUILD'}</span>`;
 
     return `
       <article class="project-card surface spotlight-card tilt-card ${isNew ? 'entering' : ''}" data-name="${escapeHtml(proj.name)}" data-tilt-max="5" data-cursor="${proj.repoUrl ? 'OPEN ↗' : 'INSPECT'}" style="animation-delay:${isNew ? index * 0.05 : 0}s">
@@ -852,7 +876,7 @@
               ${escapeHtml(proj.language)}
             </span>
             <span class="source-pill ${proj.source === 'github' ? 'github' : 'local'} font-mono">
-              ${proj.source === 'github' ? 'GITHUB REPO' : 'LOCAL BUILD'}
+              ${proj.source === 'github' ? 'GITHUB REPO' : proj.isPrivateRepo ? 'PRIVATE REPO' : 'LOCAL BUILD'}
             </span>
           </div>
 
@@ -1148,6 +1172,8 @@
     { label: 'Inspect: NetPulseApp (SNR Radar)', meta: 'LOCAL', run: () => { location.hash = '#projects'; openProjectModal('NetPulseApp'); } },
     { label: 'Download APK: NetPulse SNR (15.6 MB)', meta: 'APK ⬇', run: () => { const a = document.createElement('a'); a.href = 'downloads/Net_Pulse_1.apk'; a.download = 'Net_Pulse_1.apk'; a.click(); showToast('Downloading Net_Pulse_1.apk...'); } },
     { label: 'Download APK: UltraLudo (16.6 MB)', meta: 'APK ⬇', run: () => { const a = document.createElement('a'); a.href = 'downloads/ultra_ludo.apk'; a.download = 'ultra_ludo.apk'; a.click(); showToast('Downloading ultra_ludo.apk...'); } },
+    { label: 'Inspect: Voice Sticker Maker (WhatsApp Studio)', meta: 'PRIVATE', run: () => { location.hash = '#projects'; openProjectModal('VoiceStickerMaker'); } },
+    { label: 'Download APK: Voice Sticker Maker (18.5 MB)', meta: 'APK ⬇', run: () => { const a = document.createElement('a'); a.href = 'downloads/voice_sticker_maker.apk'; a.download = 'voice_sticker_maker.apk'; a.click(); showToast('Downloading voice_sticker_maker.apk...'); } },
     { label: 'Inspect: DinoRunner & UltraLudo', meta: 'LOCAL', run: () => { location.hash = '#projects'; openProjectModal('DinoRunner'); } },
     { label: `Copy Email (${EMAIL_ADDRESS})`, meta: 'ACTION', run: () => copyEmail() },
     { label: 'Toggle Dark / Light Theme', meta: 'THEME', run: () => document.getElementById('theme-toggle')?.click() }
