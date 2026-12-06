@@ -324,6 +324,50 @@ body.cursor-labeled .cursor-pill {
   border: 1px solid var(--border);
 }
 
+.visitor-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  color: var(--text);
+  font-size: 0.74rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: border-color 0.25s, transform 0.2s, box-shadow 0.25s;
+}
+
+.visitor-badge .visitor-eye {
+  color: var(--volt);
+  flex-shrink: 0;
+  transition: transform 0.3s var(--ease-spring);
+}
+
+html[data-theme="light"] .visitor-badge .visitor-eye {
+  color: var(--coral);
+}
+
+.visitor-badge:hover {
+  border-color: var(--volt);
+  transform: translateY(-1px);
+}
+
+.visitor-badge:hover .visitor-eye {
+  transform: scale(1.14);
+}
+
+.visitor-badge.pop #visitor-count {
+  animation: countPop 0.45s var(--ease-spring);
+}
+
+@keyframes countPop {
+  0% { transform: scale(0.8); opacity: 0.5; }
+  60% { transform: scale(1.16); }
+  100% { transform: scale(1); opacity: 1; }
+}
+
 .btn-icon-pill {
   display: inline-flex;
   align-items: center;
@@ -1807,6 +1851,12 @@ html[data-theme="light"] .project-title-link:hover { color: var(--coral); }
   .hero-title { font-size: clamp(1.72rem, 7.6vw, 2.35rem); }
   .hero-metrics { grid-template-columns: 1fr; }
   .contact-card { padding: 24px; }
+  .navbar { padding: 8px 10px; gap: 8px; }
+  .brand { gap: 6px; font-size: 0.8rem; }
+  .brand-stamp { padding: 3px 6px; font-size: 0.64rem; }
+  .nav-actions { gap: 5px; }
+  .visitor-badge { padding: 5px 8px; gap: 4px; font-size: 0.68rem; }
+  .btn-icon { width: 30px; height: 30px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

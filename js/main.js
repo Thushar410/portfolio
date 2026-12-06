@@ -1230,6 +1230,111 @@
   });
 
   /* ------------------------------------------------------------------------
+     12. UNIQUE VISITOR COUNTER (1 COUNT PER BROWSER / DEVICE)
+     ------------------------------------------------------------------------ */
+  const visitorBadge = document.getElementById('visitor-badge');
+  const visitorCountEl = document.getElementById('visitor-count');
+  const VISITOR_STORAGE_KEY = 'tkh_unique_visitor_v1';
+  const VISITOR_COOKIE_NAME = 'tkh_visited_v1';
+  const VISITOR_CACHE_KEY = 'tkh_last_visitor_count_v1';
+
+  function hasVisitorCookie() {
+    return document.cookie.split(';').some((c) => c.trim().startsWith(`${VISITOR_COOKIE_NAME}=1`));
+  }
+
+  function markVisitorCounted() {
+    try {
+      localStorage.setItem(VISITOR_STORAGE_KEY, '1');
+    } catch {
+      // Ignore storage quota errors
+    }
+    const secure = location.protocol === 'https:' ? '; Secure' : '';
+    document.cookie = `${VISITOR_COOKIE_NAME}=1; max-age=31536000; path=/; SameSite=Lax${secure}`;
+  }
+
+  function renderVisitorCount(val) {
+    if (!visitorCountEl || typeof val !== 'number' || Number.isNaN(val)) return;
+    const formatted = new Intl.NumberFormat().format(val);
+    visitorCountEl.textContent = formatted;
+    visitorBadge?.classList.remove('pop');
+    void visitorBadge?.offsetWidth;
+    visitorBadge?.classList.add('pop');
+    try {
+      localStorage.setItem(VISITOR_CACHE_KEY, String(val));
+    } catch {
+      // Ignore storage errors
+    }
+  }
+
+  async function initUniqueVisitorCounter() {
+    if (!visitorCountEl) return;
+
+    const isProdHost = location.hostname === 'thushar410.github.io';
+    const counterKey = isProdHost ? 'unique-visitors' : 'preview-visitors';
+    const baseApi = `https://abacus.jasoncameron.dev`;
+
+    let alreadyCounted = false;
+    try {
+      alreadyCounted = localStorage.getItem(VISITOR_STORAGE_KEY) === '1' || hasVisitorCookie();
+    } catch {
+      alreadyCounted = hasVisitorCookie();
+    }
+
+    // Show cached value instantly while network completes
+    try {
+      const cached = Number(localStorage.getItem(VISITOR_CACHE_KEY));
+      if (cached > 0) visitorCountEl.textContent = new Intl.NumberFormat().format(cached);
+    } catch {
+      // Ignore
+    }
+
+    if (alreadyCounted) {
+      // Re-sync both storage mechanisms so repeat visits never increment
+      markVisitorCounted();
+      try {
+        const res = await fetch(`${baseApi}/get/thushar410-portfolio/${counterKey}`);
+        if (res.ok) {
+          const data = await res.json();
+          if (typeof data.value === 'number') renderVisitorCount(data.value);
+        }
+      } catch {
+        if (visitorCountEl.textContent === '--') visitorCountEl.textContent = '1';
+      }
+      return;
+    }
+
+    // First-time visit on this browser: mark before awaiting to prevent rapid-refresh double-counting
+    markVisitorCounted();
+    try {
+      const res = await fetch(`${baseApi}/hit/thushar410-portfolio/${counterKey}`);
+      if (res.ok) {
+        const data = await res.json();
+        if (typeof data.value === 'number') {
+          renderVisitorCount(data.value);
+          return;
+        }
+      }
+      throw new Error('Counter response not ok');
+    } catch {
+      // Allow retry on next load if network failed
+      try {
+        localStorage.removeItem(VISITOR_STORAGE_KEY);
+      } catch {
+        // Ignore
+      }
+      document.cookie = `${VISITOR_COOKIE_NAME}=; max-age=0; path=/`;
+      if (visitorCountEl.textContent === '--') visitorCountEl.textContent = '1';
+    }
+  }
+
+  visitorBadge?.addEventListener('click', () => {
+    const val = visitorCountEl?.textContent || '--';
+    showToast(`Unique portfolio visitors: ${val} (1 count per browser)`);
+  });
+
+  initUniqueVisitorCounter();
+
+  /* ------------------------------------------------------------------------
      HELPERS
      ------------------------------------------------------------------------ */
   let toastTimer;
